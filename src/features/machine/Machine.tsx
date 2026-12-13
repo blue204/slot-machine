@@ -1,17 +1,15 @@
 import { useGetMachineQuery, useLastSpin } from '../../app/api'
+import { useAppDispatch, useAppSelector } from '../../app/store'
+import { useReducedMotion } from '../../app/useReducedMotion'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
-import { SlotSymbol } from '../symbols/SlotSymbol'
+import { Reels } from '../reels/Reels'
+import { selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
 import styles from './Machine.module.css'
 import { WinDisplay } from './WinDisplay'
 
-const REEL_NAMES = ['left', 'middle', 'right'] as const
-const ROWS = ['top', 'payline', 'bottom'] as const
 const LIGHTS = 18
 
-const at = (strip: SymbolId[], stop: number) => strip[(stop + strip.length) % strip.length]!
-
-const visibleSymbols = (strip: SymbolId[], stop: number) =>
-  [at(strip, stop - 1), at(strip, stop), at(strip, stop + 1)] as const
+const at = (strip: SymbolId[], stop: number) => strip[stop % strip.length]!
 
 function Marquee() {
   return (
@@ -24,41 +22,40 @@ function Marquee() {
 }
 
 export function Machine() {
+  const dispatch = useAppDispatch()
   const { data: machine } = useGetMachineQuery(undefined)
   const [, lastSpin] = useLastSpin()
+  const landed = useAppSelector(selectLanded)
+  const turbo = useAppSelector(selectTurbo)
+  const reducedMotion = useReducedMotion()
   if (!machine) return null
 
-  const won = !lastSpin.isLoading && (lastSpin.data?.win ?? 0) > 0
-
-  const reels = machine.reelStrips.map((strip, reel) =>
-    visibleSymbols(strip, machine.restingStops[reel]!),
-  )
+  const result = lastSpin.data
+  const won = landed && (result?.win ?? 0) > 0
 
   return (
     <section className={styles.machine} aria-label="Slot machine">
       <Marquee />
       <div className={styles.window}>
         <span className={`${styles.arrow} ${styles.arrowLeft}`} aria-hidden />
-        <div className={won ? `${styles.reels} ${styles.won}` : styles.reels} aria-hidden>
-          {reels.map((symbols, reel) => (
-            <div key={REEL_NAMES[reel]} className={styles.reel}>
-              {symbols.map((id, row) => (
-                <div
-                  key={ROWS[row]}
-                  className={
-                    ROWS[row] === 'payline' ? `${styles.cell} ${styles.payline}` : styles.cell
-                  }
-                >
-                  <SlotSymbol id={id} className={styles.symbol} />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <Reels
+          strips={machine.reelStrips}
+          restingStops={machine.restingStops}
+          spinning={!landed}
+          target={landed ? undefined : result?.stops}
+          won={won}
+          turbo={turbo}
+          reducedMotion={reducedMotion}
+          onLanded={() => {
+            if (result) dispatch(spinLanded(result))
+          }}
+        />
         <span className={`${styles.arrow} ${styles.arrowRight}`} aria-hidden />
       </div>
       <output aria-label="Payline" className={styles.visuallyHidden}>
-        {reels.map(([, middle]) => SYMBOL_NAMES[middle]).join(', ')}
+        {machine.reelStrips
+          .map((strip, reel) => SYMBOL_NAMES[at(strip, machine.restingStops[reel]!)])
+          .join(', ')}
       </output>
       <WinDisplay paytable={machine.paytable} />
       <Marquee />

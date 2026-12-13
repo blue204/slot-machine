@@ -3,10 +3,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  width: min(100%, 34rem);
+  width: min(100%, 40rem);
   padding: 1rem 1.5rem;
   border: 1px solid rgb(245 197 66 / 0.35);
   border-radius: 1rem;
   background: #24100f;
   box-sizing: border-box;
+}
+
+.spin {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }

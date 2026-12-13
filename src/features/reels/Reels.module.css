@@ -1,0 +1,81 @@
+.reels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: 0.9rem;
+  background: #1c0a0a;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.8);
+}
+
+.reel {
+  position: relative;
+  aspect-ratio: 1 / 3;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: linear-gradient(
+    90deg,
+    #e9dcc0,
+    var(--color-ivory) 30%,
+    var(--color-ivory) 70%,
+    #e9dcc0
+  );
+}
+
+.reel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(40 20 10 / 0.45) 0%,
+    rgb(40 20 10 / 0) 28%,
+    rgb(255 255 255 / 0.12) 50%,
+    rgb(40 20 10 / 0) 72%,
+    rgb(40 20 10 / 0.45) 100%
+  );
+}
+
+.band {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% / 3);
+  height: calc(100% / 3);
+  border-block: 1px solid rgb(176 120 0 / 0.35);
+  transition: background-color 200ms ease;
+}
+
+.won .band {
+  background: linear-gradient(180deg, #fde7a6, #f9d878);
+  border-block-color: var(--color-gold);
+}
+
+.strip {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.fade {
+  animation: fade-in 220ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0.15;
+  }
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.symbol {
+  width: 78%;
+  height: 78%;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.18));
+}

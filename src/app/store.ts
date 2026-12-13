@@ -1,9 +1,10 @@
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
 import { betSlice } from '../features/bet/betSlice'
+import { spinSlice } from '../features/spin/spinSlice'
 import { api } from './api'
 
-const rootReducer = combineSlices(api, betSlice)
+const rootReducer = combineSlices(api, betSlice, spinSlice)
 
 export const makeStore = () =>
   configureStore({
@@ -12,7 +13,8 @@ export const makeStore = () =>
   })
 
 type AppStore = ReturnType<typeof makeStore>
+export type AppDispatch = AppStore['dispatch']
 export type RootState = ReturnType<typeof rootReducer>
 
-export const useAppDispatch = useDispatch.withTypes<AppStore['dispatch']>()
+export const useAppDispatch = useDispatch.withTypes<AppDispatch>()
 export const useAppSelector = useSelector.withTypes<RootState>()

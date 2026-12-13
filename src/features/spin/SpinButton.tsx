@@ -3,13 +3,15 @@ import { useGetBalanceQuery, useLastSpin } from '../../app/api'
 import { isTextEntryOrButton } from '../../app/keyboard'
 import { useAppSelector } from '../../app/store'
 import { selectBet } from '../bet/betSlice'
+import { selectLanded } from './spinSlice'
 import styles from './SpinButton.module.css'
 
 export function SpinButton() {
-  const [spin, { isLoading }] = useLastSpin()
+  const [spin] = useLastSpin()
+  const landed = useAppSelector(selectLanded)
   const bet = useAppSelector(selectBet)
   const { data } = useGetBalanceQuery(undefined)
-  const disabled = isLoading || !data || data.balance < bet
+  const disabled = !landed || !data || data.balance < bet
 
   const spinIfReady = () => {
     if (!disabled) void spin({ bet })

@@ -25,18 +25,7 @@ export const api = createApi({
           }),
         )
         try {
-          const { data: result } = await queryFulfilled
-          dispatch(
-            api.util.updateQueryData('getBalance', undefined, (draft) => {
-              draft.balance = result.balance
-            }),
-          )
-          dispatch(
-            api.util.updateQueryData('getMachine', undefined, (draft) => {
-              draft.restingStops = result.stops
-              draft.jackpot = result.jackpot
-            }),
-          )
+          await queryFulfilled
         } catch {
           takeBet.undo()
         }

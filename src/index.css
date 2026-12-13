@@ -21,6 +21,7 @@ body {
 
 main {
   display: grid;
+  grid-template-columns: minmax(0, 40rem);
   place-content: center;
   justify-items: center;
   gap: 1.5rem;
