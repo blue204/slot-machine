@@ -23,3 +23,8 @@ export function stopsShowing(payline: Payline): Stops {
   })
   return [stops[0]!, stops[1]!, stops[2]!]
 }
+
+export function givenJackpot(jackpot: number) {
+  const state = mockServer.machineStateRepository.load()
+  mockServer.machineStateRepository.save({ ...state, jackpot })
+}
