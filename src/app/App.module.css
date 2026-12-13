@@ -56,3 +56,27 @@
   font-size: 0.85rem;
   text-align: center;
 }
+
+@media (width < 768px) {
+  .topBar {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .topBar h1 {
+    font-size: 1.25rem;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .spin {
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+  }
+}

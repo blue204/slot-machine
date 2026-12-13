@@ -40,8 +40,42 @@ function LastSpin({ bet, win, payline }: LandedSpin) {
   )
 }
 
-export function SessionPanel() {
+export function SessionNet() {
   const session = useAppSelector(selectSession)
+  return <Net net={session.totalWon - session.totalBet} />
+}
+
+export function SessionStats() {
+  const session = useAppSelector(selectSession)
+
+  return (
+    <dl className={styles.stats}>
+      <Stat label="Spins">{session.spins}</Stat>
+      <Stat label="Total bet">{formatCredits(session.totalBet)}</Stat>
+      <Stat label="Total won">{formatCredits(session.totalWon)}</Stat>
+      <Stat label="Biggest win">{formatCredits(session.biggestWin)}</Stat>
+      <Stat label="Net">
+        <SessionNet />
+      </Stat>
+    </dl>
+  )
+}
+
+export function LastSpins({ labelledBy }: { labelledBy: string }) {
+  const { lastSpins } = useAppSelector(selectSession)
+
+  return lastSpins.length > 0 ? (
+    <ol aria-labelledby={labelledBy} className={styles.lastSpins}>
+      {lastSpins.map((spin) => (
+        <LastSpin key={spin.number} {...spin} />
+      ))}
+    </ol>
+  ) : (
+    <p className={styles.empty}>No spins yet</p>
+  )
+}
+
+export function SessionPanel() {
   const headingId = useId()
   const lastSpinsId = useId()
 
@@ -50,27 +84,11 @@ export function SessionPanel() {
       <h2 id={headingId} className={styles.heading}>
         Session
       </h2>
-      <dl className={styles.stats}>
-        <Stat label="Spins">{session.spins}</Stat>
-        <Stat label="Total bet">{formatCredits(session.totalBet)}</Stat>
-        <Stat label="Total won">{formatCredits(session.totalWon)}</Stat>
-        <Stat label="Biggest win">{formatCredits(session.biggestWin)}</Stat>
-        <Stat label="Net">
-          <Net net={session.totalWon - session.totalBet} />
-        </Stat>
-      </dl>
+      <SessionStats />
       <h3 id={lastSpinsId} className={styles.subheading}>
         Last spins
       </h3>
-      {session.lastSpins.length > 0 ? (
-        <ol aria-labelledby={lastSpinsId} className={styles.lastSpins}>
-          {session.lastSpins.map((spin) => (
-            <LastSpin key={spin.number} {...spin} />
-          ))}
-        </ol>
-      ) : (
-        <p className={styles.empty}>No spins yet</p>
-      )}
+      <LastSpins labelledBy={lastSpinsId} />
     </section>
   )
 }
