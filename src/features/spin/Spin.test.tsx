@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { HttpResponse, delay, http } from 'msw'
+import { delay, http } from 'msw'
 import { apiPaths } from '../../contract/api'
 import { givenBalance, givenLastSpin, givenNextSpin, givenNextSpinFails } from '../../test/given'
 import { server } from '../../test/mockServer'
@@ -92,9 +92,9 @@ test('after a reload the reels show the last result with no win on display', asy
 })
 
 test('a failed spin gives the bet back, leaves the reels where they were and explains', async () => {
-  server.use(http.post(apiPaths.spins, () => HttpResponse.error()))
   givenBalance(1000)
   givenLastSpin(['bell', 'bell', 'bell'])
+  givenNextSpinFails()
   renderApp()
 
   await readyToSpin()
