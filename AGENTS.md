@@ -1,5 +1,11 @@
 # AGENTS.md
 
+## General Guidelines
+
+- Do not add comments unless necessary - the code should be self-explanatory.
+- Use Conventional Commits: `type(scope): summary`, imperative, ≤72 chars.
+  Types: feat, fix, chore, docs, refactor, test, build, ci, perf, style.
+
 ## Agent skills
 
 ### Issue tracker
