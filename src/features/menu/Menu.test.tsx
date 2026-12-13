@@ -43,3 +43,16 @@ test('Sound in the ☰ menu still switches sound off', async () => {
 
   expect(screen.getByRole('button', { name: 'Sound' })).toHaveAttribute('aria-pressed', 'false')
 })
+
+test('closing a dialog opened from the ☰ menu returns focus to the Menu button', async () => {
+  givenPhone()
+  renderApp()
+  await readyToSpin()
+  await userEvent.click(menuButton())
+  await userEvent.click(screen.getByRole('button', { name: 'Settings' }))
+
+  await userEvent.keyboard('{Escape}')
+
+  expect(screen.queryByRole('dialog', { name: 'Settings' })).not.toBeInTheDocument()
+  expect(menuButton()).toHaveFocus()
+})

@@ -1,6 +1,8 @@
-import { type ReactNode, useEffect, useId, useRef } from 'react'
+import { type ReactNode, type RefObject, createContext, use, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './Dialog.module.css'
+
+export const ReturnFocusTo = createContext<RefObject<HTMLElement | null> | null>(null)
 
 export function Dialog({
   title,
@@ -13,14 +15,15 @@ export function Dialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const returnFocusTo = use(ReturnFocusTo)
 
   useEffect(() => {
-    const opener = document.activeElement
+    const opener = returnFocusTo?.current ?? document.activeElement
     if (!dialog.current?.open) dialog.current?.showModal()
     return () => {
       if (opener instanceof HTMLElement) opener.focus()
     }
-  }, [])
+  }, [returnFocusTo])
 
   return createPortal(
     <dialog
