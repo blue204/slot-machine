@@ -1,0 +1,57 @@
+import { expect, test } from 'vitest'
+import type { Payline } from '../contract/machine'
+import { stopsShowing } from '../test/given'
+import { createBalanceRepository } from './balanceRepository'
+import { createGameService } from './gameService'
+import { createMachineStateRepository } from './machineStateRepository'
+
+function gameLanding(payline: Payline, { balance = 1000, jackpot = 10_000 } = {}) {
+  const balances = createBalanceRepository(localStorage)
+  const machineState = createMachineStateRepository(localStorage)
+  balances.save(balance)
+  machineState.save({ restingStops: [0, 0, 0], jackpot })
+  const random = { nextStops: () => stopsShowing(payline) }
+  return createGameService({ balances, machineState, random })
+}
+
+test('a winning spin pays the multiplier times the bet', () => {
+  const game = gameLanding(['bell', 'bell', 'bell'], { balance: 300 })
+
+  const result = game.spin(5)
+
+  expect(result).toMatchObject({ combination: 'three-bell', win: 100, balance: 395 })
+})
+
+test('a losing spin only takes the bet', () => {
+  const game = gameLanding(['lemon', 'bell', 'plum'], { balance: 300 })
+
+  expect(game.spin(5)).toMatchObject({ combination: null, win: 0, balance: 295 })
+})
+
+test('every spin feeds 1% of the bet to the progressive jackpot', () => {
+  const game = gameLanding(['lemon', 'bell', 'plum'], { jackpot: 10_000 })
+
+  expect(game.spin(5).jackpot).toBe(10_000.05)
+})
+
+test('the reels rest on the stops of the last spin', () => {
+  const game = gameLanding(['cherry', 'lemon', 'cherry'])
+
+  const { stops } = game.spin(5)
+
+  expect(game.getMachine().restingStops).toEqual(stops)
+  expect(stops).toEqual(stopsShowing(['cherry', 'lemon', 'cherry']))
+})
+
+test('a bet that is not on the bet ladder is rejected', () => {
+  const game = gameLanding(['lemon', 'bell', 'plum'])
+
+  expect(() => game.spin(3)).toThrow('Bet must be one of 1, 2, 5, 10, 25, 50, 100')
+})
+
+test('a bet above the balance is rejected and nothing changes', () => {
+  const game = gameLanding(['bell', 'bell', 'bell'], { balance: 4 })
+
+  expect(() => game.spin(5)).toThrow('Bet exceeds balance')
+  expect(game.getBalance().balance).toBe(4)
+})

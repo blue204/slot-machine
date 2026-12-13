@@ -1,16 +1,29 @@
 import type { Balance } from '../contract/balance'
-import type { Machine } from '../contract/machine'
+import type { Machine, Stops } from '../contract/machine'
+import type { SpinResult } from '../contract/spin'
 import type { BalanceRepository } from './balanceRepository'
+import { feedJackpot } from './jackpot'
 import type { MachineStateRepository } from './machineStateRepository'
+import { matchPayline } from './payline'
 import { BET_LADDER, PAYTABLE } from './paytable'
+import type { RandomSource } from './random'
 import { REEL_STRIPS } from './reelStrips'
+
+export class SpinRejected extends Error {}
 
 export type GameService = ReturnType<typeof createGameService>
 
-export function createGameService(
-  balances: BalanceRepository,
-  machineState: MachineStateRepository,
-) {
+const STRIP_LENGTHS: Stops = [REEL_STRIPS[0].length, REEL_STRIPS[1].length, REEL_STRIPS[2].length]
+
+export function createGameService({
+  balances,
+  machineState,
+  random,
+}: {
+  balances: BalanceRepository
+  machineState: MachineStateRepository
+  random: RandomSource
+}) {
   return {
     getMachine: (): Machine => ({
       reelStrips: [...REEL_STRIPS],
@@ -18,6 +31,31 @@ export function createGameService(
       betLadder: BET_LADDER,
       ...machineState.load(),
     }),
+
     getBalance: (): Balance => ({ balance: balances.load() }),
+
+    spin(bet: number): SpinResult {
+      if (!BET_LADDER.includes(bet)) {
+        throw new SpinRejected(`Bet must be one of ${BET_LADDER.join(', ')}`)
+      }
+      const balanceBefore = balances.load()
+      if (bet > balanceBefore) throw new SpinRejected('Bet exceeds balance')
+
+      const stops = random.nextStops(STRIP_LENGTHS)
+      const [left, middle, right] = stops
+      const combination = matchPayline([
+        REEL_STRIPS[0][left]!,
+        REEL_STRIPS[1][middle]!,
+        REEL_STRIPS[2][right]!,
+      ])
+      const win = (combination?.multiplier ?? 0) * bet
+      const balance = balanceBefore - bet + win
+      const jackpot = feedJackpot(machineState.load().jackpot, bet)
+
+      balances.save(balance)
+      machineState.save({ restingStops: stops, jackpot })
+
+      return { stops, combination: combination?.id ?? null, win, balance, jackpot }
+    },
   }
 }

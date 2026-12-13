@@ -120,3 +120,8 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.won .payline {
+  background: linear-gradient(180deg, #fde7a6, #f9d878);
+  border-block-color: var(--color-gold);
+}
