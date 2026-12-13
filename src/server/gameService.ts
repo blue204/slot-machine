@@ -11,6 +11,10 @@ import { REEL_STRIPS } from './reelStrips'
 
 export class SpinRejected extends Error {}
 
+export class TopUpRejected extends Error {}
+
+export const TOP_UP = 1000
+
 export type GameService = ReturnType<typeof createGameService>
 
 const STRIP_LENGTHS: Stops = [REEL_STRIPS[0].length, REEL_STRIPS[1].length, REEL_STRIPS[2].length]
@@ -33,6 +37,15 @@ export function createGameService({
     }),
 
     getBalance: (): Balance => ({ balance: balances.load() }),
+
+    topUp(): Balance {
+      const balance = balances.load()
+      if (balance >= Math.min(...BET_LADDER)) {
+        throw new TopUpRejected('Top up is only available below the smallest bet')
+      }
+      balances.save(balance + TOP_UP)
+      return { balance: balance + TOP_UP }
+    },
 
     spin(bet: number): SpinResult {
       if (!BET_LADDER.includes(bet)) {
