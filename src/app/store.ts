@@ -1,10 +1,11 @@
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
 import { betSlice } from '../features/bet/betSlice'
+import { sessionSlice } from '../features/session/sessionSlice'
 import { spinSlice } from '../features/spin/spinSlice'
 import { api } from './api'
 
-const rootReducer = combineSlices(api, betSlice, spinSlice)
+const rootReducer = combineSlices(api, betSlice, spinSlice, sessionSlice)
 
 export const makeStore = () =>
   configureStore({

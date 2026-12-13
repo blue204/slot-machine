@@ -1,3 +1,11 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
 .controls {
   display: flex;
   align-items: center;
@@ -22,6 +30,12 @@
   grid-template-columns: minmax(0, 31rem) minmax(16rem, 20rem);
   align-items: start;
   justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.side {
+  display: grid;
   gap: 1.5rem;
   width: 100%;
 }
