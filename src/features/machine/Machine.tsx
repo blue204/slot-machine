@@ -1,7 +1,8 @@
-import { useGetMachineQuery } from '../../app/api'
+import { useGetMachineQuery, useLastSpin } from '../../app/api'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
 import { SlotSymbol } from '../symbols/SlotSymbol'
 import styles from './Machine.module.css'
+import { WinDisplay } from './WinDisplay'
 
 const REEL_NAMES = ['left', 'middle', 'right'] as const
 const ROWS = ['top', 'payline', 'bottom'] as const
@@ -24,7 +25,10 @@ function Marquee() {
 
 export function Machine() {
   const { data: machine } = useGetMachineQuery(undefined)
+  const [, lastSpin] = useLastSpin()
   if (!machine) return null
+
+  const won = !lastSpin.isLoading && (lastSpin.data?.win ?? 0) > 0
 
   const reels = machine.reelStrips.map((strip, reel) =>
     visibleSymbols(strip, machine.restingStops[reel]!),
@@ -35,7 +39,7 @@ export function Machine() {
       <Marquee />
       <div className={styles.window}>
         <span className={`${styles.arrow} ${styles.arrowLeft}`} aria-hidden />
-        <div className={styles.reels} aria-hidden>
+        <div className={won ? `${styles.reels} ${styles.won}` : styles.reels} aria-hidden>
           {reels.map((symbols, reel) => (
             <div key={REEL_NAMES[reel]} className={styles.reel}>
               {symbols.map((id, row) => (
@@ -56,6 +60,7 @@ export function Machine() {
       <output aria-label="Payline" className={styles.visuallyHidden}>
         {reels.map(([, middle]) => SYMBOL_NAMES[middle]).join(', ')}
       </output>
+      <WinDisplay paytable={machine.paytable} />
       <Marquee />
     </section>
   )

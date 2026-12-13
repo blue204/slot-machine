@@ -1,7 +1,10 @@
 import { FetchInterceptor } from '@mswjs/interceptors/fetch'
 import { setupWorker } from 'msw/browser'
 import { InterceptorSource, defineNetwork } from 'msw/experimental'
-import { handlers } from '.'
+import { createMockServer } from '.'
+import { cryptoRandom } from './random'
+
+const { handlers } = createMockServer({ storage: localStorage, random: cryptoRandom })
 
 export async function startMockServer() {
   try {
