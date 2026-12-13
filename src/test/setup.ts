@@ -11,3 +11,16 @@ afterEach(() => {
   scriptedRandom.reset()
 })
 afterAll(() => server.close())
+
+Object.defineProperty(window, 'matchMedia', {
+  value: (query: string) => ({
+    matches: query === '(prefers-reduced-motion: reduce)',
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }),
+})
