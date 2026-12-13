@@ -148,3 +148,19 @@ test('autoplay pauses while the tab is hidden and resumes when it is shown', asy
   await waitFor(() => expect(balance()).toHaveTextContent('990'))
   expect(autoplay()).toHaveAttribute('aria-pressed', 'true')
 })
+
+test('the bet cannot be changed between autoplay spins', async () => {
+  givenBalance(1000)
+  givenNextSpins(2)
+  renderApp()
+  await readyToSpin()
+  await userEvent.click(autoplay())
+  await waitFor(() => expect(autoplay()).toHaveTextContent('24'))
+
+  await userEvent.keyboard('{ArrowUp}')
+
+  expect(screen.getByRole('status', { name: 'Bet' })).toHaveTextContent('5')
+  expect(screen.getByRole('button', { name: 'Increase bet' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Decrease bet' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Max bet' })).toBeDisabled()
+})
