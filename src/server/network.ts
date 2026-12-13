@@ -1,5 +1,5 @@
 export type Network = {
-  latencyMs(): number
+  latencyMs(request: Request): number
   fails(request: Request): boolean
 }
 

@@ -19,6 +19,10 @@ export function givenNextSpinFails() {
   scriptedNetwork.failNextSpin()
 }
 
+export function givenNextSpinIsSlow(latencyMs: number) {
+  scriptedNetwork.delayNextSpin(latencyMs)
+}
+
 export function stopsShowing(payline: Payline): Stops {
   const stops = REEL_STRIPS.map((strip, reel) => {
     const stop = strip.indexOf(payline[reel]!)

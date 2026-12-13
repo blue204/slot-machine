@@ -2,7 +2,13 @@ import { expect, onTestFinished, test, vi } from 'vitest'
 import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { Payline } from '../../contract/machine'
-import { givenBalance, givenJackpot, givenNextSpin, givenNextSpinFails } from '../../test/given'
+import {
+  givenBalance,
+  givenJackpot,
+  givenNextSpin,
+  givenNextSpinFails,
+  givenNextSpinIsSlow,
+} from '../../test/given'
 import { renderApp } from '../../test/render'
 
 const autoplay = () => screen.getByRole('button', { name: /Autoplay/ })
@@ -33,6 +39,7 @@ async function waitLongerThanAPause() {
 test('Autoplay starts a run of 25 spins and shows the spins remaining', async () => {
   givenBalance(1000)
   givenNextSpins(2)
+  givenNextSpinIsSlow(200)
   renderApp()
   await readyToSpin()
 

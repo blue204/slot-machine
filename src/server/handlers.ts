@@ -11,7 +11,7 @@ export function createHandlers(game: GameService, network: Network) {
   const overNetwork =
     (resolver: HttpResponseResolver): HttpResponseResolver =>
     async (info) => {
-      await delay(network.latencyMs())
+      await delay(network.latencyMs(info.request))
       if (network.fails(info.request)) return HttpResponse.error()
       return resolver(info)
     }

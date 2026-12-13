@@ -13,20 +13,36 @@ export const scriptedRandom: RandomSource & { queue(stops: Stops): void; reset()
 }
 
 let nextSpinFails = false
+let nextSpinLatencyMs = 0
 
-export const scriptedNetwork: Network & { failNextSpin(): void; reset(): void } = {
-  latencyMs: () => 0,
+const isSpin = (request: Request) =>
+  request.method === 'POST' && new URL(request.url).pathname === apiPaths.spins
+
+export const scriptedNetwork: Network & {
+  failNextSpin(): void
+  delayNextSpin(ms: number): void
+  reset(): void
+} = {
+  latencyMs: (request) => {
+    if (!isSpin(request)) return 0
+    const latency = nextSpinLatencyMs
+    nextSpinLatencyMs = 0
+    return latency
+  },
   fails: (request) => {
-    const isSpin = request.method === 'POST' && new URL(request.url).pathname === apiPaths.spins
-    if (!isSpin || !nextSpinFails) return false
+    if (!isSpin(request) || !nextSpinFails) return false
     nextSpinFails = false
     return true
   },
   failNextSpin: () => {
     nextSpinFails = true
   },
+  delayNextSpin: (ms) => {
+    nextSpinLatencyMs = ms
+  },
   reset: () => {
     nextSpinFails = false
+    nextSpinLatencyMs = 0
   },
 }
 
