@@ -15,6 +15,14 @@ export const api = createApi({
       query: () => 'balance',
       responseSchema: BalanceSchema,
     }),
+    topUp: build.mutation({
+      query: () => ({ url: 'balance/top-up', method: 'POST' }),
+      responseSchema: BalanceSchema,
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled.catch(() => ({ data: undefined }))
+        if (data) dispatch(api.util.updateQueryData('getBalance', undefined, () => data))
+      },
+    }),
     spin: build.mutation({
       query: (request: SpinRequest) => ({ url: 'spins', method: 'POST', body: request }),
       responseSchema: SpinResultSchema,
@@ -34,6 +42,6 @@ export const api = createApi({
   }),
 })
 
-export const { useGetMachineQuery, useGetBalanceQuery, useSpinMutation } = api
+export const { useGetMachineQuery, useGetBalanceQuery, useTopUpMutation, useSpinMutation } = api
 
 export const useLastSpin = () => useSpinMutation({ fixedCacheKey: 'spin' })

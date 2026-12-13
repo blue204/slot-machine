@@ -2,9 +2,18 @@ import { FetchInterceptor } from '@mswjs/interceptors/fetch'
 import { setupWorker } from 'msw/browser'
 import { InterceptorSource, defineNetwork } from 'msw/experimental'
 import { createMockServer } from '.'
+import { simulatedNetwork } from './network'
 import { cryptoRandom } from './random'
 
-const { handlers } = createMockServer({ storage: localStorage, random: cryptoRandom })
+const failureRate = import.meta.env.DEV
+  ? Number(new URLSearchParams(window.location.search).get('fail') ?? 0)
+  : 0
+
+const { handlers } = createMockServer({
+  storage: localStorage,
+  random: cryptoRandom,
+  network: simulatedNetwork({ failureRate }),
+})
 
 export async function startMockServer() {
   try {

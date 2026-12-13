@@ -1,6 +1,6 @@
 import type { Payline, Stops } from '../contract/machine'
 import { REEL_STRIPS } from '../server'
-import { mockServer, scriptedRandom } from './mockServer'
+import { mockServer, scriptedNetwork, scriptedRandom } from './mockServer'
 
 export function givenBalance(balance: number) {
   mockServer.balanceRepository.save(balance)
@@ -13,6 +13,10 @@ export function givenLastSpin(payline: Payline) {
 
 export function givenNextSpin(payline: Payline) {
   scriptedRandom.queue(stopsShowing(payline))
+}
+
+export function givenNextSpinFails() {
+  scriptedNetwork.failNextSpin()
 }
 
 export function stopsShowing(payline: Payline): Stops {

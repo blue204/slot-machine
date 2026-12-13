@@ -11,7 +11,11 @@ const bet = () => screen.getByRole('status', { name: 'Bet' })
 const balance = () => screen.getByRole('status', { name: 'Balance' })
 const win = () => screen.getByRole('status', { name: 'Win' })
 const button = (name: string) => screen.getByRole('button', { name })
-const ready = () => waitFor(() => expect(button('Spin')).toBeEnabled())
+const ready = () =>
+  waitFor(() => {
+    expect(button('Spin')).toBeEnabled()
+    expect(button('Max bet')).toBeEnabled()
+  })
 
 test('the bet starts at 5 and + and − move one step on the bet ladder', async () => {
   renderApp()
