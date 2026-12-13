@@ -30,11 +30,12 @@ export const spinSlice = createSlice({
   selectors: {
     selectLanded: (state) => state.landed,
     selectTurbo: (state) => state.turbo,
+    selectSpinBet: (state) => state.stakedBet,
   },
 })
 
 export const { reelsLanded, turboToggled } = spinSlice.actions
-export const { selectLanded, selectTurbo } = spinSlice.selectors
+export const { selectLanded, selectTurbo, selectSpinBet } = spinSlice.selectors
 
 export const spinLanded =
   (result: SpinResult, payline: LandedSpin['payline']) =>
@@ -50,5 +51,5 @@ export const spinLanded =
         draft.jackpot = result.jackpot
       }),
     )
-    dispatch(reelsLanded({ bet: getState().spin.stakedBet, win: result.win, payline }))
+    dispatch(reelsLanded({ bet: selectSpinBet(getState()), win: result.win, payline }))
   }

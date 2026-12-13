@@ -6,11 +6,18 @@ import type { Stops } from '../../contract/machine'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
 import { Reels } from '../reels/Reels'
 import { useSound } from '../sound/SoundProvider'
-import { type LandedSpin, selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
+import {
+  type LandedSpin,
+  selectLanded,
+  selectSpinBet,
+  selectTurbo,
+  spinLanded,
+} from '../spin/spinSlice'
 import styles from './Machine.module.css'
 import { WinDisplay } from './WinDisplay'
 
 const LIGHTS = 18
+const BIG_WIN_MULTIPLIER = 25
 
 const at = (strip: SymbolId[], stop: number) => strip[stop % strip.length]!
 
@@ -36,6 +43,7 @@ export function Machine() {
   const [, lastSpin] = useLastSpin()
   const landed = useAppSelector(selectLanded)
   const turbo = useAppSelector(selectTurbo)
+  const bet = useAppSelector(selectSpinBet)
   const reducedMotion = useReducedMotion()
   const sound = useSound()
 
@@ -46,10 +54,16 @@ export function Machine() {
   if (!machine) return null
 
   const result = lastSpin.data
-  const won = landed && (result?.win ?? 0) > 0
+  const win = landed ? (result?.win ?? 0) : 0
+  const won = win > 0
+  const chasing = won && win >= BIG_WIN_MULTIPLIER * bet && !reducedMotion
 
   return (
-    <section className={styles.machine} aria-label="Slot machine">
+    <section
+      className={styles.machine}
+      aria-label="Slot machine"
+      data-lights={chasing ? 'chasing' : 'still'}
+    >
       <Marquee />
       <div className={styles.window}>
         <span className={`${styles.arrow} ${styles.arrowLeft}`} aria-hidden />
