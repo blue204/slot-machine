@@ -10,9 +10,10 @@ export type SpinRequest = z.infer<typeof SpinRequestSchema>
 export const SpinResultSchema = z.object({
   stops: StopsSchema,
   combination: z.string().nullable(),
-  win: z.int().nonnegative(),
-  balance: z.int().nonnegative(),
+  win: z.number().nonnegative(),
+  balance: z.number().nonnegative(),
   jackpot: z.number().nonnegative(),
+  jackpotWon: z.boolean(),
 })
 
 export type SpinResult = z.infer<typeof SpinResultSchema>

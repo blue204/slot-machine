@@ -12,7 +12,10 @@ export function useCountUp(target: number, animate: boolean, countKey: string | 
     const startedAt = performance.now()
     const tick = (now: number) => {
       const progress = Math.min(1, Math.max(0, now - startedAt) / COUNT_UP_MS)
-      setCounted({ countKey, value: Math.round(target * easeOut(progress)) })
+      setCounted({
+        countKey,
+        value: progress < 1 ? Math.floor(target * easeOut(progress)) : target,
+      })
       if (progress < 1) frame = requestAnimationFrame(tick)
     }
     if (animate) frame = requestAnimationFrame(tick)

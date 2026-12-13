@@ -1,6 +1,6 @@
 import type { Payline, Stops } from '../contract/machine'
 import { REEL_STRIPS } from '../server'
-import { mockServer, scriptedRandom } from './mockServer'
+import { mockServer, scriptedNetwork, scriptedRandom } from './mockServer'
 
 export function givenBalance(balance: number) {
   mockServer.balanceRepository.save(balance)
@@ -15,6 +15,10 @@ export function givenNextSpin(payline: Payline) {
   scriptedRandom.queue(stopsShowing(payline))
 }
 
+export function givenNextSpinFails() {
+  scriptedNetwork.failNextSpin()
+}
+
 export function stopsShowing(payline: Payline): Stops {
   const stops = REEL_STRIPS.map((strip, reel) => {
     const stop = strip.indexOf(payline[reel]!)
@@ -22,4 +26,9 @@ export function stopsShowing(payline: Payline): Stops {
     return stop
   })
   return [stops[0]!, stops[1]!, stops[2]!]
+}
+
+export function givenJackpot(jackpot: number) {
+  const state = mockServer.machineStateRepository.load()
+  mockServer.machineStateRepository.save({ ...state, jackpot })
 }

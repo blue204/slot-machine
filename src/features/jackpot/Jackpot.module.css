@@ -1,0 +1,18 @@
+.jackpot {
+  display: grid;
+  justify-items: end;
+  gap: 0.125rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+}

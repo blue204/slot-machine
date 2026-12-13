@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { scriptedRandom, server } from './mockServer'
+import { scriptedNetwork, scriptedRandom, server } from './mockServer'
 import { finishingAnimation, prefersReducedMotion, resetMotion } from './motion'
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
@@ -10,6 +10,7 @@ afterEach(() => {
   server.resetHandlers()
   localStorage.clear()
   scriptedRandom.reset()
+  scriptedNetwork.reset()
   resetMotion()
 })
 afterAll(() => server.close())
@@ -28,3 +29,7 @@ Object.defineProperty(window, 'matchMedia', {
 })
 
 Object.defineProperty(Element.prototype, 'animate', { value: finishingAnimation })
+
+HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+  this.open = true
+}

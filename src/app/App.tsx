@@ -1,8 +1,12 @@
 import { Balance } from '../features/balance/Balance'
+import { TopUpButton } from '../features/balance/TopUpButton'
 import { BetControls } from '../features/bet/BetControls'
+import { Jackpot } from '../features/jackpot/Jackpot'
+import { JackpotCelebration } from '../features/jackpot/JackpotCelebration'
 import { Machine } from '../features/machine/Machine'
 import { Paytable } from '../features/paytable/Paytable'
 import { SpinButton } from '../features/spin/SpinButton'
+import { SpinFailedToast } from '../features/spin/SpinFailedToast'
 import { TurboSwitch } from '../features/spin/TurboSwitch'
 import { SymbolSprite } from '../features/symbols/SymbolSprite'
 import styles from './App.module.css'
@@ -11,14 +15,18 @@ export function App() {
   return (
     <>
       <SymbolSprite />
-      <main>
+      <header className={styles.topBar}>
         <h1>Lucky Reels</h1>
+        <Jackpot />
+      </header>
+      <main>
         <div className={styles.cabinet}>
           <Machine />
           <Paytable />
         </div>
         <div className={styles.controls}>
           <Balance />
+          <TopUpButton />
           <BetControls />
           <div className={styles.spin}>
             <TurboSwitch />
@@ -26,6 +34,8 @@ export function App() {
           </div>
         </div>
       </main>
+      <SpinFailedToast />
+      <JackpotCelebration />
     </>
   )
 }
