@@ -12,6 +12,7 @@ import {
 } from '../features/settings/settingsSlice'
 import { selectSoundOn, soundSlice } from '../features/sound/soundSlice'
 import { spinSlice } from '../features/spin/spinSlice'
+import { tabsSlice } from '../features/tabs/tabsSlice'
 import { api } from './api'
 
 const rootReducer = combineSlices(
@@ -22,6 +23,7 @@ const rootReducer = combineSlices(
   sessionSlice,
   soundSlice,
   settingsSlice,
+  tabsSlice,
 )
 
 const selectPreferences = createSelector(

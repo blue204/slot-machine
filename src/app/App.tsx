@@ -6,6 +6,7 @@ import { InfoButton } from '../features/info/InfoButton'
 import { Jackpot } from '../features/jackpot/Jackpot'
 import { JackpotCelebration } from '../features/jackpot/JackpotCelebration'
 import { Machine } from '../features/machine/Machine'
+import { Menu } from '../features/menu/Menu'
 import { Paytable } from '../features/paytable/Paytable'
 import { SettingsButton } from '../features/settings/SettingsButton'
 import { SessionPanel } from '../features/session/SessionPanel'
@@ -15,9 +16,13 @@ import { SpinButton } from '../features/spin/SpinButton'
 import { SpinFailedToast } from '../features/spin/SpinFailedToast'
 import { TurboSwitch } from '../features/spin/TurboSwitch'
 import { SymbolSprite } from '../features/symbols/SymbolSprite'
+import { TabBar } from '../features/tabs/TabBar'
 import styles from './App.module.css'
+import { useIsPhone } from './useMediaQuery'
 
 export function App() {
+  const phone = useIsPhone()
+
   return (
     <>
       <SymbolSprite />
@@ -25,18 +30,28 @@ export function App() {
         <h1>Lucky Reels</h1>
         <Jackpot />
         <TimePlayed />
-        <SoundSwitch />
-        <InfoButton />
-        <SettingsButton />
+        {phone ? (
+          <Menu />
+        ) : (
+          <>
+            <SoundSwitch />
+            <InfoButton />
+            <SettingsButton />
+          </>
+        )}
       </header>
       <main>
-        <div className={styles.cabinet}>
+        {phone ? (
           <Machine />
-          <div className={styles.side}>
-            <Paytable />
-            <SessionPanel />
+        ) : (
+          <div className={styles.cabinet}>
+            <Machine />
+            <div className={styles.side}>
+              <Paytable />
+              <SessionPanel />
+            </div>
           </div>
-        </div>
+        )}
         <div className={styles.controls}>
           <Balance />
           <TopUpButton />
@@ -48,6 +63,7 @@ export function App() {
           </div>
         </div>
       </main>
+      {phone && <TabBar />}
       <footer className={styles.footer}>
         Play-money demo. The backend is simulated in your browser.
       </footer>

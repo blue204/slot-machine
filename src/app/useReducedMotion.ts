@@ -1,19 +1,8 @@
-import { useSyncExternalStore } from 'react'
 import { selectReduceMotion } from '../features/settings/settingsSlice'
 import { useAppSelector } from './store'
-
-const QUERY = '(prefers-reduced-motion: reduce)'
-
-const subscribe = (onChange: () => void) => {
-  const media = window.matchMedia(QUERY)
-  media.addEventListener('change', onChange)
-  return () => media.removeEventListener('change', onChange)
-}
+import { useMediaQuery } from './useMediaQuery'
 
 export const useReducedMotion = () => {
-  const systemReducesMotion = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(QUERY).matches,
-  )
+  const systemReducesMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   return useAppSelector(selectReduceMotion) || systemReducesMotion
 }

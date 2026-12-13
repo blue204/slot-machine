@@ -47,3 +47,11 @@ h1 {
   color: var(--color-gold);
   letter-spacing: 0.04em;
 }
+
+@media (width < 768px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+}
