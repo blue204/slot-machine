@@ -2,10 +2,12 @@ import { AutoplayButton } from '../features/autoplay/AutoplayButton'
 import { Balance } from '../features/balance/Balance'
 import { TopUpButton } from '../features/balance/TopUpButton'
 import { BetControls } from '../features/bet/BetControls'
+import { InfoButton } from '../features/info/InfoButton'
 import { Jackpot } from '../features/jackpot/Jackpot'
 import { JackpotCelebration } from '../features/jackpot/JackpotCelebration'
 import { Machine } from '../features/machine/Machine'
 import { Paytable } from '../features/paytable/Paytable'
+import { SettingsButton } from '../features/settings/SettingsButton'
 import { SessionPanel } from '../features/session/SessionPanel'
 import { TimePlayed } from '../features/session/TimePlayed'
 import { SoundSwitch } from '../features/sound/SoundSwitch'
@@ -24,6 +26,8 @@ export function App() {
         <Jackpot />
         <TimePlayed />
         <SoundSwitch />
+        <InfoButton />
+        <SettingsButton />
       </header>
       <main>
         <div className={styles.cabinet}>
@@ -44,6 +48,9 @@ export function App() {
           </div>
         </div>
       </main>
+      <footer className={styles.footer}>
+        Play-money demo. The backend is simulated in your browser.
+      </footer>
       <SpinFailedToast />
       <JackpotCelebration />
     </>

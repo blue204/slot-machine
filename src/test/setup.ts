@@ -32,4 +32,5 @@ Object.defineProperty(Element.prototype, 'animate', { value: finishingAnimation 
 
 HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
   this.open = true
+  this.querySelector<HTMLElement>('button, [href], input, select, textarea, [tabindex]')?.focus()
 }

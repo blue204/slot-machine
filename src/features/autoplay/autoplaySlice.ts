@@ -1,13 +1,13 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { type PayloadAction, createSlice } from '@reduxjs/toolkit'
 import { api } from '../../app/api'
 import { spinSlice } from '../spin/spinSlice'
 
 export const autoplaySlice = createSlice({
   name: 'autoplay',
-  initialState: { length: 25, remaining: 0 },
+  initialState: { remaining: 0 },
   reducers: {
-    autoplayStarted(state) {
-      state.remaining = state.length
+    autoplayStarted(state, action: PayloadAction<number>) {
+      state.remaining = action.payload
     },
     autoplayStopped(state) {
       state.remaining = 0

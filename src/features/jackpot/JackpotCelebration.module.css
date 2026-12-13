@@ -64,8 +64,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .overlay {
-    animation: none;
-  }
+.still {
+  animation: none;
 }

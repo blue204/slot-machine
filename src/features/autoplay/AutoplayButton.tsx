@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useGetBalanceQuery, useLastSpin } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { selectBet } from '../bet/betSlice'
+import { selectAutoplayLength } from '../settings/settingsSlice'
 import { selectLanded } from '../spin/spinSlice'
 import styles from './AutoplayButton.module.css'
 import {
@@ -21,6 +22,7 @@ export function AutoplayButton() {
   const autoplaying = useAppSelector(selectAutoplaying)
   const landed = useAppSelector(selectLanded)
   const bet = useAppSelector(selectBet)
+  const length = useAppSelector(selectAutoplayLength)
   const { data } = useGetBalanceQuery(undefined)
   const visible = usePageVisible()
   const canCoverBet = !!data && data.balance >= bet
@@ -39,7 +41,7 @@ export function AutoplayButton() {
       dispatch(autoplayStopped())
       return
     }
-    dispatch(autoplayStarted())
+    dispatch(autoplayStarted(length))
     void spin({ bet })
   }
 

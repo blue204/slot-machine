@@ -1,9 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { loadSoundOn } from './soundPreference'
+import { loadPreferences } from '../settings/preferences'
 
 export const soundSlice = createSlice({
   name: 'sound',
-  initialState: () => ({ on: loadSoundOn() }),
+  initialState: () => ({ on: loadPreferences().soundOn }),
   reducers: {
     soundToggled(state) {
       state.on = !state.on
