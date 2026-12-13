@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { API_BASE } from '../contract/api'
+import { BalanceSchema } from '../contract/balance'
 import { MachineSchema } from '../contract/machine'
-import { WalletSchema } from '../contract/wallet'
 
 export const api = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: new URL(API_BASE, window.location.origin).href }),
@@ -10,11 +10,11 @@ export const api = createApi({
       query: () => 'machine',
       responseSchema: MachineSchema,
     }),
-    getWallet: build.query({
-      query: () => 'wallet',
-      responseSchema: WalletSchema,
+    getBalance: build.query({
+      query: () => 'balance',
+      responseSchema: BalanceSchema,
     }),
   }),
 })
 
-export const { useGetMachineQuery, useGetWalletQuery } = api
+export const { useGetMachineQuery, useGetBalanceQuery } = api

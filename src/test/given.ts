@@ -1,13 +1,15 @@
 import type { Payline, Stops } from '../contract/machine'
-import type { Wallet } from '../contract/wallet'
-import { NEW_WALLET, REEL_STRIPS, restingStopsRepository, walletRepository } from '../server'
+import { REEL_STRIPS, balanceRepository, machineStateRepository } from '../server'
 
-export function givenWallet(wallet: Partial<Wallet>) {
-  walletRepository.save({ ...NEW_WALLET, ...wallet })
+export function givenBalance(balance: number) {
+  balanceRepository.save(balance)
 }
 
 export function givenLastSpin(payline: Payline) {
-  restingStopsRepository.save(stopsShowing(payline))
+  machineStateRepository.save({
+    ...machineStateRepository.load(),
+    restingStops: stopsShowing(payline),
+  })
 }
 
 function stopsShowing(payline: Payline): Stops {
