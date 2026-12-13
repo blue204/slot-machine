@@ -1,3 +1,11 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 52rem);
+}
+
 .controls {
   display: flex;
   align-items: center;

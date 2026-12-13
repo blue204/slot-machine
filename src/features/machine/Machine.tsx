@@ -2,7 +2,10 @@ import { useGetMachineQuery, useLastSpin } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { useReducedMotion } from '../../app/useReducedMotion'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
+import { selectBet } from '../bet/betSlice'
 import { Reels } from '../reels/Reels'
+import { useSound } from '../sound/SoundProvider'
+import { landingEffect } from '../sound/landingEffect'
 import { selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
 import styles from './Machine.module.css'
 import { WinDisplay } from './WinDisplay'
@@ -27,7 +30,10 @@ export function Machine() {
   const [, lastSpin] = useLastSpin()
   const landed = useAppSelector(selectLanded)
   const turbo = useAppSelector(selectTurbo)
+  const bet = useAppSelector(selectBet)
   const reducedMotion = useReducedMotion()
+  const sound = useSound()
+
   if (!machine) return null
 
   const result = lastSpin.data
@@ -46,8 +52,14 @@ export function Machine() {
           won={won}
           turbo={turbo}
           reducedMotion={reducedMotion}
+          onStarted={() => sound.startTicking()}
+          onReelStopped={() => sound.play('reel-stop')}
           onLanded={() => {
-            if (result) dispatch(spinLanded(result))
+            sound.stopTicking()
+            if (!result) return
+            const effect = landingEffect(machine, result, bet)
+            if (effect) sound.play(effect)
+            dispatch(spinLanded(result))
           }}
         />
         <span className={`${styles.arrow} ${styles.arrowRight}`} aria-hidden />
