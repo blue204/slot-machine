@@ -2,6 +2,7 @@ import { HttpResponse, type HttpResponseResolver, delay, http } from 'msw'
 import { apiPaths } from '../contract/api'
 import type { Balance } from '../contract/balance'
 import type { Machine } from '../contract/machine'
+import type { ResetResult } from '../contract/reset'
 import { SpinRequestSchema, type SpinResult } from '../contract/spin'
 import { type GameService, SpinRejected, TopUpRejected } from './gameService'
 import type { Network } from './network'
@@ -36,6 +37,10 @@ export function createHandlers(game: GameService, network: Network) {
           throw error
         }
       }),
+    ),
+    http.post(
+      apiPaths.reset,
+      overNetwork(() => HttpResponse.json<ResetResult>(game.reset())),
     ),
     http.post(
       apiPaths.spins,

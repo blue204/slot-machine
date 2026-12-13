@@ -3,12 +3,13 @@ import { api } from '../../app/api'
 import type { AppDispatch, RootState } from '../../app/store'
 import type { SpinResult } from '../../contract/spin'
 import type { SymbolId } from '../../contract/symbols'
+import { loadPreferences } from '../settings/preferences'
 
 export type LandedSpin = { bet: number; win: number; payline: [SymbolId, SymbolId, SymbolId] }
 
 export const spinSlice = createSlice({
   name: 'spin',
-  initialState: { landed: true, turbo: false, stakedBet: 0 },
+  initialState: () => ({ landed: true, turbo: loadPreferences().turboByDefault, stakedBet: 0 }),
   reducers: {
     reelsLanded(state, _action: PayloadAction<LandedSpin>) {
       state.landed = true

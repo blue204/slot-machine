@@ -1,24 +1,48 @@
-import { combineSlices, configureStore } from '@reduxjs/toolkit'
+import { combineSlices, configureStore, createSelector } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
 import { autoplaySlice } from '../features/autoplay/autoplaySlice'
 import { betSlice } from '../features/bet/betSlice'
 import { sessionSlice } from '../features/session/sessionSlice'
-import { saveSoundOn } from '../features/sound/soundPreference'
+import { type Preferences, savePreferences } from '../features/settings/preferences'
+import {
+  selectAutoplayLength,
+  selectReduceMotion,
+  selectTurboByDefault,
+  settingsSlice,
+} from '../features/settings/settingsSlice'
 import { selectSoundOn, soundSlice } from '../features/sound/soundSlice'
 import { spinSlice } from '../features/spin/spinSlice'
 import { api } from './api'
 
-const rootReducer = combineSlices(api, autoplaySlice, betSlice, spinSlice, sessionSlice, soundSlice)
+const rootReducer = combineSlices(
+  api,
+  autoplaySlice,
+  betSlice,
+  spinSlice,
+  sessionSlice,
+  soundSlice,
+  settingsSlice,
+)
+
+const selectPreferences = createSelector(
+  [selectSoundOn, selectAutoplayLength, selectTurboByDefault, selectReduceMotion],
+  (soundOn, autoplayLength, turboByDefault, reduceMotion): Preferences => ({
+    soundOn,
+    autoplayLength,
+    turboByDefault,
+    reduceMotion,
+  }),
+)
 
 export const makeStore = () => {
   const store = configureStore({
     reducer: rootReducer,
     middleware: (getDefault) => getDefault().concat(api.middleware),
   })
-  let soundOn = selectSoundOn(store.getState())
+  let saved = selectPreferences(store.getState())
   store.subscribe(() => {
-    const next = selectSoundOn(store.getState())
-    if (next !== soundOn) saveSoundOn((soundOn = next))
+    const next = selectPreferences(store.getState())
+    if (next !== saved) savePreferences((saved = next))
   })
   return store
 }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { formatJackpot } from '../../app/format'
+import { useReducedMotion } from '../../app/useReducedMotion'
 import type { SpinResult } from '../../contract/spin'
 import { useLandedSpin } from '../spin/useLandedSpin'
 import styles from './JackpotCelebration.module.css'
@@ -16,6 +17,7 @@ export function JackpotCelebration() {
 function Celebration({ win, onDismiss }: { win: number; onDismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     dialog.current?.showModal()
@@ -27,7 +29,11 @@ function Celebration({ win, onDismiss }: { win: number; onDismiss: () => void })
   }, [onDismiss])
 
   return (
-    <dialog ref={dialog} aria-labelledby={titleId} className={styles.overlay}>
+    <dialog
+      ref={dialog}
+      aria-labelledby={titleId}
+      className={reducedMotion ? `${styles.overlay} ${styles.still}` : styles.overlay}
+    >
       <button type="button" className={styles.dismiss} onClick={onDismiss}>
         <span id={titleId} className={styles.title}>
           Jackpot!

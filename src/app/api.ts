@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { API_BASE } from '../contract/api'
 import { BalanceSchema } from '../contract/balance'
 import { MachineSchema } from '../contract/machine'
+import { ResetResultSchema } from '../contract/reset'
 import { type SpinRequest, SpinResultSchema } from '../contract/spin'
 
 export const api = createApi({
@@ -23,6 +24,22 @@ export const api = createApi({
         if (data) dispatch(api.util.updateQueryData('getBalance', undefined, () => data))
       },
     }),
+    reset: build.mutation({
+      query: () => ({ url: 'reset', method: 'POST' }),
+      responseSchema: ResetResultSchema,
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        const { data } = await queryFulfilled.catch(() => ({ data: undefined }))
+        if (!data) return
+        dispatch(
+          api.util.updateQueryData('getBalance', undefined, () => ({ balance: data.balance })),
+        )
+        dispatch(
+          api.util.updateQueryData('getMachine', undefined, (draft) => {
+            draft.jackpot = data.jackpot
+          }),
+        )
+      },
+    }),
     spin: build.mutation({
       query: (request: SpinRequest) => ({ url: 'spins', method: 'POST', body: request }),
       responseSchema: SpinResultSchema,
@@ -42,6 +59,12 @@ export const api = createApi({
   }),
 })
 
-export const { useGetMachineQuery, useGetBalanceQuery, useTopUpMutation, useSpinMutation } = api
+export const {
+  useGetMachineQuery,
+  useGetBalanceQuery,
+  useTopUpMutation,
+  useResetMutation,
+  useSpinMutation,
+} = api
 
 export const useLastSpin = () => useSpinMutation({ fixedCacheKey: 'spin' })

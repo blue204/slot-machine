@@ -1,7 +1,8 @@
 import type { Balance } from '../contract/balance'
 import type { Machine, Stops } from '../contract/machine'
 import type { SpinResult } from '../contract/spin'
-import type { BalanceRepository } from './balanceRepository'
+import type { ResetResult } from '../contract/reset'
+import { type BalanceRepository, NEW_BALANCE } from './balanceRepository'
 import { JACKPOT_SEED, feedJackpot, toCents } from './jackpot'
 import type { MachineStateRepository } from './machineStateRepository'
 import { matchPayline } from './payline'
@@ -49,6 +50,12 @@ export function createGameService({
       }
       balances.save(balance + TOP_UP)
       return { balance: balance + TOP_UP }
+    },
+
+    reset(): ResetResult {
+      balances.save(NEW_BALANCE)
+      machineState.save({ ...machineState.load(), jackpot: JACKPOT_SEED })
+      return { balance: NEW_BALANCE, jackpot: JACKPOT_SEED }
     },
 
     spin(bet: number): SpinResult {
