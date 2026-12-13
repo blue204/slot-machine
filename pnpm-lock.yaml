@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/barlow-condensed':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/bungee':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@mswjs/interceptors':
         specifier: ^0.45.15
         version: 0.45.15
@@ -101,6 +107,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/barlow-condensed@5.3.1':
+    resolution: {integrity: sha512-SEowCWoitdlMlYn4zSME7DcmpLwU5KFOnoyetqwJ7FowreqvUlBVIF1vD4csKU8zEcRMOlcE8yBmf0nuJKXBrg==}
+
+  '@fontsource/bungee@5.3.1':
+    resolution: {integrity: sha512-F7CyyMN6ubuoWDWUMfwJlVYU1fDuCBzXGXAJ9f5G0mwNZX/J/sIbgKkQOvTIGoOIg7urE5mr2QUyu9gvVhXTvQ==}
 
   '@inquirer/ansi@2.1.2':
     resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
@@ -1425,6 +1437,10 @@ snapshots:
   '@babel/runtime@7.29.19': {}
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource/barlow-condensed@5.3.1': {}
+
+  '@fontsource/bungee@5.3.1': {}
 
   '@inquirer/ansi@2.1.2': {}
 

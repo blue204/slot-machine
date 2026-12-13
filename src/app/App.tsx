@@ -1,10 +1,16 @@
+import { Machine } from '../features/machine/Machine'
+import { SymbolSprite } from '../features/symbols/SymbolSprite'
 import { Balance } from '../features/wallet/Balance'
 
 export function App() {
   return (
-    <main>
-      <h1>Lucky Reels</h1>
-      <Balance />
-    </main>
+    <>
+      <SymbolSprite />
+      <main>
+        <h1>Lucky Reels</h1>
+        <Machine />
+        <Balance />
+      </main>
+    </>
   )
 }
