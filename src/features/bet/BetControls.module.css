@@ -1,0 +1,68 @@
+.bet {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.amount {
+  min-width: 2.6ch;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--color-gold);
+}
+
+.step,
+.max {
+  height: 2.4rem;
+  border: 1px solid rgb(245 197 66 / 0.6);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-ivory);
+  cursor: pointer;
+}
+
+.step {
+  width: 2.4rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.max {
+  padding-inline: 0.8rem;
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.step:hover:not(:disabled),
+.max:hover:not(:disabled) {
+  background: rgb(245 197 66 / 0.12);
+}
+
+.step:focus-visible,
+.max:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.step:disabled,
+.max:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}

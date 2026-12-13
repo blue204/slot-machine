@@ -1,25 +1,24 @@
 import { useEffect, useEffectEvent } from 'react'
 import { useGetBalanceQuery, useLastSpin } from '../../app/api'
+import { isTextEntryOrButton } from '../../app/keyboard'
+import { useAppSelector } from '../../app/store'
+import { selectBet } from '../bet/betSlice'
 import styles from './SpinButton.module.css'
-
-const BET = 5
-
-const isTypingOrPressing = (target: EventTarget | null) =>
-  target instanceof HTMLElement && target.closest('button, input, select, textarea') !== null
 
 export function SpinButton() {
   const [spin, { isLoading }] = useLastSpin()
+  const bet = useAppSelector(selectBet)
   const { data } = useGetBalanceQuery(undefined)
-  const disabled = isLoading || !data || data.balance < BET
+  const disabled = isLoading || !data || data.balance < bet
 
   const spinIfReady = () => {
-    if (!disabled) void spin({ bet: BET })
+    if (!disabled) void spin({ bet })
   }
   const onSpinKey = useEffectEvent(spinIfReady)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== ' ' || event.repeat || isTypingOrPressing(event.target)) return
+      if (event.key !== ' ' || event.repeat || isTextEntryOrButton(event.target)) return
       event.preventDefault()
       onSpinKey()
     }
