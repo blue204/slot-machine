@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
 import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { Payline } from '../../contract/machine'
@@ -16,12 +16,12 @@ function givenNextSpins(count: number, payline: Payline = ['lemon', 'bell', 'plu
   for (let i = 0; i < count; i++) givenNextSpin(payline)
 }
 
-function givenPageHidden(hidden: boolean) {
-  Object.defineProperty(document, 'visibilityState', {
-    configurable: true,
-    get: () => (hidden ? 'hidden' : 'visible'),
-  })
-  act(() => {
+async function givenTabHidden(hidden: boolean) {
+  const visibility = vi
+    .spyOn(document, 'visibilityState', 'get')
+    .mockReturnValue(hidden ? 'hidden' : 'visible')
+  onTestFinished(() => visibility.mockRestore())
+  await act(async () => {
     document.dispatchEvent(new Event('visibilitychange'))
   })
 }
@@ -47,21 +47,20 @@ test('Autoplay starts a run of 25 spins and shows the spins remaining', async ()
 
 test('autoplay ends after its 25 spins', async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true })
-  try {
-    givenBalance(1000)
-    givenNextSpins(26)
-    renderApp()
-    await readyToSpin()
-
-    await userEvent.click(autoplay())
-    await act(() => vi.advanceTimersByTimeAsync(25 * 1000))
-
-    await autoplayOff()
-    expect(balance()).toHaveTextContent('875')
-    expect(spinButton()).toBeEnabled()
-  } finally {
+  onTestFinished(() => {
     vi.useRealTimers()
-  }
+  })
+  givenBalance(1000)
+  givenNextSpins(26)
+  renderApp()
+  await readyToSpin()
+
+  await userEvent.click(autoplay())
+  await act(() => vi.advanceTimersByTimeAsync(25 * 1000))
+
+  await autoplayOff()
+  expect(balance()).toHaveTextContent('875')
+  expect(spinButton()).toBeEnabled()
 })
 
 test('tapping Autoplay again stops it', async () => {
@@ -133,12 +132,12 @@ test('autoplay pauses while the tab is hidden and resumes when it is shown', asy
   await userEvent.click(autoplay())
   await waitFor(() => expect(autoplay()).toHaveTextContent('24'))
 
-  givenPageHidden(true)
+  await givenTabHidden(true)
   await waitLongerThanAPause()
   expect(balance()).toHaveTextContent('995')
   expect(autoplay()).toHaveTextContent('24')
 
-  givenPageHidden(false)
+  await givenTabHidden(false)
   await waitFor(() => expect(balance()).toHaveTextContent('990'))
   expect(autoplay()).toHaveAttribute('aria-pressed', 'true')
 })
