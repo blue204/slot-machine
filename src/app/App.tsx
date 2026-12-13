@@ -1,4 +1,5 @@
 import { Balance } from '../features/balance/Balance'
+import { TopUpButton } from '../features/balance/TopUpButton'
 import { BetControls } from '../features/bet/BetControls'
 import { Machine } from '../features/machine/Machine'
 import { Paytable } from '../features/paytable/Paytable'
@@ -20,6 +21,7 @@ export function App() {
         </div>
         <div className={styles.controls}>
           <Balance />
+          <TopUpButton />
           <BetControls />
           <div className={styles.spin}>
             <TurboSwitch />

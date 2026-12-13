@@ -55,3 +55,17 @@ test('a bet above the balance is rejected and nothing changes', () => {
   expect(() => game.spin(5)).toThrow('Bet exceeds balance')
   expect(game.getBalance().balance).toBe(4)
 })
+
+test('a top-up below the smallest bet adds 1,000 credits', () => {
+  const game = gameLanding(['lemon', 'bell', 'plum'], { balance: 0 })
+
+  expect(game.topUp()).toEqual({ balance: 1000 })
+  expect(game.getBalance().balance).toBe(1000)
+})
+
+test('a top-up at or above the smallest bet is refused and nothing changes', () => {
+  const game = gameLanding(['lemon', 'bell', 'plum'], { balance: 1 })
+
+  expect(() => game.topUp()).toThrow('Top up is only available below the smallest bet')
+  expect(game.getBalance().balance).toBe(1)
+})

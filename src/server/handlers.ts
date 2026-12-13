@@ -3,7 +3,7 @@ import { apiPaths } from '../contract/api'
 import type { Balance } from '../contract/balance'
 import type { Machine } from '../contract/machine'
 import { SpinRequestSchema, type SpinResult } from '../contract/spin'
-import { type GameService, SpinRejected } from './gameService'
+import { type GameService, SpinRejected, TopUpRejected } from './gameService'
 import type { Network } from './network'
 
 export function createHandlers(game: GameService, network: Network) {
@@ -23,6 +23,19 @@ export function createHandlers(game: GameService, network: Network) {
     http.get(
       apiPaths.balance,
       overNetwork(() => HttpResponse.json<Balance>(game.getBalance())),
+    ),
+    http.post(
+      apiPaths.topUp,
+      overNetwork(() => {
+        try {
+          return HttpResponse.json<Balance>(game.topUp())
+        } catch (error) {
+          if (error instanceof TopUpRejected) {
+            return HttpResponse.json({ error: error.message }, { status: 422 })
+          }
+          throw error
+        }
+      }),
     ),
     http.post(
       apiPaths.spins,
