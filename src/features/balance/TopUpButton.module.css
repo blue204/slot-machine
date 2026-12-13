@@ -1,0 +1,15 @@
+.topUp {
+  height: 2.4rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(245 197 66 / 0.6);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-gold);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topUp:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
