@@ -5,7 +5,7 @@ import type { SpinResult } from '../../contract/spin'
 
 export const spinSlice = createSlice({
   name: 'spin',
-  initialState: { landed: true, turbo: false },
+  initialState: { landed: true, turbo: false, bet: 0 },
   reducers: {
     reelsLanded(state) {
       state.landed = true
@@ -16,8 +16,9 @@ export const spinSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addMatcher(api.endpoints.spin.matchPending, (state) => {
+      .addMatcher(api.endpoints.spin.matchPending, (state, action) => {
         state.landed = false
+        state.bet = action.meta.arg.originalArgs.bet
       })
       .addMatcher(api.endpoints.spin.matchRejected, (state) => {
         state.landed = true
@@ -26,11 +27,12 @@ export const spinSlice = createSlice({
   selectors: {
     selectLanded: (state) => state.landed,
     selectTurbo: (state) => state.turbo,
+    selectSpinBet: (state) => state.bet,
   },
 })
 
 export const { turboToggled } = spinSlice.actions
-export const { selectLanded, selectTurbo } = spinSlice.selectors
+export const { selectLanded, selectTurbo, selectSpinBet } = spinSlice.selectors
 
 export const spinLanded = (result: SpinResult) => (dispatch: AppDispatch) => {
   dispatch(
