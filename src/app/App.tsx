@@ -5,6 +5,8 @@ import { Jackpot } from '../features/jackpot/Jackpot'
 import { JackpotCelebration } from '../features/jackpot/JackpotCelebration'
 import { Machine } from '../features/machine/Machine'
 import { Paytable } from '../features/paytable/Paytable'
+import { SessionPanel } from '../features/session/SessionPanel'
+import { TimePlayed } from '../features/session/TimePlayed'
 import { SpinButton } from '../features/spin/SpinButton'
 import { SpinFailedToast } from '../features/spin/SpinFailedToast'
 import { TurboSwitch } from '../features/spin/TurboSwitch'
@@ -18,11 +20,15 @@ export function App() {
       <header className={styles.topBar}>
         <h1>Lucky Reels</h1>
         <Jackpot />
+        <TimePlayed />
       </header>
       <main>
         <div className={styles.cabinet}>
           <Machine />
-          <Paytable />
+          <div className={styles.side}>
+            <Paytable />
+            <SessionPanel />
+          </div>
         </div>
         <div className={styles.controls}>
           <Balance />

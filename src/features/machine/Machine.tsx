@@ -1,15 +1,22 @@
 import { useGetMachineQuery, useLastSpin } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { useReducedMotion } from '../../app/useReducedMotion'
+import type { Stops } from '../../contract/machine'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
 import { Reels } from '../reels/Reels'
-import { selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
+import { type LandedSpin, selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
 import styles from './Machine.module.css'
 import { WinDisplay } from './WinDisplay'
 
 const LIGHTS = 18
 
 const at = (strip: SymbolId[], stop: number) => strip[stop % strip.length]!
+
+const paylineAt = (strips: SymbolId[][], stops: Stops): LandedSpin['payline'] => [
+  at(strips[0]!, stops[0]),
+  at(strips[1]!, stops[1]),
+  at(strips[2]!, stops[2]),
+]
 
 function Marquee() {
   return (
@@ -47,14 +54,14 @@ export function Machine() {
           turbo={turbo}
           reducedMotion={reducedMotion}
           onLanded={() => {
-            if (result) dispatch(spinLanded(result))
+            if (result) dispatch(spinLanded(result, paylineAt(machine.reelStrips, result.stops)))
           }}
         />
         <span className={`${styles.arrow} ${styles.arrowRight}`} aria-hidden />
       </div>
       <output aria-label="Payline" className={styles.visuallyHidden}>
-        {machine.reelStrips
-          .map((strip, reel) => SYMBOL_NAMES[at(strip, machine.restingStops[reel]!)])
+        {paylineAt(machine.reelStrips, machine.restingStops)
+          .map((symbol) => SYMBOL_NAMES[symbol])
           .join(', ')}
       </output>
       <WinDisplay paytable={machine.paytable} />

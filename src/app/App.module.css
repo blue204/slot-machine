@@ -36,6 +36,12 @@
   width: 100%;
 }
 
+.side {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+}
+
 @media (width < 56rem) {
   .cabinet {
     grid-template-columns: minmax(0, 1fr);
