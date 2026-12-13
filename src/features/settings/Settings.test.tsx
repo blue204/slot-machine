@@ -1,7 +1,13 @@
 import { expect, test } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { givenBalance, givenJackpot, givenLastSpin, givenNextSpin } from '../../test/given'
+import {
+  givenBalance,
+  givenJackpot,
+  givenLastSpin,
+  givenNextSpin,
+  givenNextSpinIsSlow,
+} from '../../test/given'
 import { givenMotion } from '../../test/motion'
 import { renderApp } from '../../test/render'
 
@@ -66,6 +72,7 @@ test('Settings opens as a modal dialog and closes with Escape', async () => {
 
 test('the autoplay length is 25 by default and can be set to 10, 50 or 100', async () => {
   givenNextSpin(['lemon', 'bell', 'plum'])
+  givenNextSpinIsSlow(200)
   renderApp()
   const dialog = await openSettings()
   const length = within(dialog).getByRole('radiogroup', { name: 'Autoplay length' })
@@ -81,6 +88,8 @@ test('the autoplay length is 25 by default and can be set to 10, 50 or 100', asy
   await userEvent.click(autoplay())
 
   expect(autoplay()).toHaveTextContent('10')
+  await userEvent.click(autoplay())
+  await readyToSpin()
 })
 
 test('settings are kept across visits', async () => {
