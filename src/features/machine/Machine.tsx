@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useGetMachineQuery, useLastSpin } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { useReducedMotion } from '../../app/useReducedMotion'
@@ -33,6 +34,10 @@ export function Machine() {
   const bet = useAppSelector(selectBet)
   const reducedMotion = useReducedMotion()
   const sound = useSound()
+
+  useEffect(() => {
+    if (landed) sound.stopTicking()
+  }, [landed, sound])
 
   if (!machine) return null
 

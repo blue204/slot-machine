@@ -1,19 +1,22 @@
 import type { Sound } from '../features/sound/sound'
 
-export type SilentSound = Sound & { unlocked: boolean; heard: string[] }
+export type SilentSound = Sound & { unlocked: boolean; ticking: boolean; heard: string[] }
 
 export function createSilentSound(): SilentSound {
   const sound: SilentSound = {
     unlocked: false,
+    ticking: false,
     heard: [],
     unlock: () => {
       sound.unlocked = true
     },
     startTicking: () => {
-      sound.heard.push('ticking')
+      if (!sound.ticking) sound.heard.push('ticking')
+      sound.ticking = true
     },
     stopTicking: () => {
-      if (sound.heard.at(-1) !== 'silence') sound.heard.push('silence')
+      if (sound.ticking) sound.heard.push('silence')
+      sound.ticking = false
     },
     play: (effect) => {
       sound.heard.push(effect)

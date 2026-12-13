@@ -1,7 +1,10 @@
 import { expect, test } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { HttpResponse, delay, http } from 'msw'
+import { apiPaths } from '../../contract/api'
 import { givenBalance, givenNextSpin } from '../../test/given'
+import { server } from '../../test/mockServer'
 import { renderApp } from '../../test/render'
 
 const soundButton = () => screen.getByRole('button', { name: 'Sound' })
@@ -87,4 +90,20 @@ test('with sound off a spin is silent', async () => {
   await waitFor(() => expect(win()).toHaveTextContent('3 × Bell'))
   expect(sound.heard).not.toContain('reel-stop')
   expect(sound.heard).not.toContain('win')
+})
+
+test('a spin that fails after a while stops the ticking without a reel stop', async () => {
+  server.use(
+    http.post(apiPaths.spins, async () => {
+      await delay(50)
+      return HttpResponse.error()
+    }),
+  )
+  const { sound } = renderApp()
+  await readyToSpin()
+
+  await userEvent.click(spinButton())
+
+  await screen.findByRole('alert')
+  expect(sound.heard).toEqual(['ticking', 'silence'])
 })
