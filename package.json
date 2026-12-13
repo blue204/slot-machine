@@ -16,6 +16,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@mswjs/interceptors": "^0.45.15",
     "@reduxjs/toolkit": "^2.16.0",
     "msw": "^3.0.10",
     "react": "^19.3.1",
