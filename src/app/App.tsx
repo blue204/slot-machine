@@ -1,9 +1,11 @@
 import { Balance } from '../features/balance/Balance'
+import { TopUpButton } from '../features/balance/TopUpButton'
 import { BetControls } from '../features/bet/BetControls'
 import { Machine } from '../features/machine/Machine'
 import { Paytable } from '../features/paytable/Paytable'
 import { SoundSwitch } from '../features/sound/SoundSwitch'
 import { SpinButton } from '../features/spin/SpinButton'
+import { SpinFailedToast } from '../features/spin/SpinFailedToast'
 import { TurboSwitch } from '../features/spin/TurboSwitch'
 import { SymbolSprite } from '../features/symbols/SymbolSprite'
 import styles from './App.module.css'
@@ -23,6 +25,7 @@ export function App() {
         </div>
         <div className={styles.controls}>
           <Balance />
+          <TopUpButton />
           <BetControls />
           <div className={styles.spin}>
             <TurboSwitch />
@@ -30,6 +33,7 @@ export function App() {
           </div>
         </div>
       </main>
+      <SpinFailedToast />
     </>
   )
 }
