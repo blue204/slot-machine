@@ -1,7 +1,8 @@
 .machine {
   display: grid;
   gap: 1rem;
-  width: min(100%, 28rem);
+  box-sizing: border-box;
+  width: min(100%, 31rem);
   padding: 1rem 1.25rem;
   border: 3px solid var(--color-gold);
   border-radius: 1.75rem;

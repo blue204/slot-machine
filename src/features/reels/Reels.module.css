@@ -47,7 +47,7 @@
 }
 
 .won .band {
-  background: linear-gradient(180deg, #fde7a6, #f9d878);
+  background: var(--gold-band);
   border-block-color: var(--color-gold);
 }
 
