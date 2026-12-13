@@ -10,9 +10,7 @@ import { BET_LADDER, PAYTABLE } from './paytable'
 import type { RandomSource } from './random'
 import { REEL_STRIPS } from './reelStrips'
 
-export class SpinRejected extends Error {}
-
-export class TopUpRejected extends Error {}
+export class RequestRejected extends Error {}
 
 export const TOP_UP = 1000
 
@@ -46,7 +44,7 @@ export function createGameService({
     topUp(): Balance {
       const balance = balances.load()
       if (balance >= Math.min(...BET_LADDER)) {
-        throw new TopUpRejected('Top up is only available below the smallest bet')
+        throw new RequestRejected('Top up is only available below the smallest bet')
       }
       balances.save(balance + TOP_UP)
       return { balance: balance + TOP_UP }
@@ -60,10 +58,10 @@ export function createGameService({
 
     spin(bet: number): SpinResult {
       if (!BET_LADDER.includes(bet)) {
-        throw new SpinRejected(`Bet must be one of ${BET_LADDER.join(', ')}`)
+        throw new RequestRejected(`Bet must be one of ${BET_LADDER.join(', ')}`)
       }
       const balanceBefore = balances.load()
-      if (bet > balanceBefore) throw new SpinRejected('Bet exceeds balance')
+      if (bet > balanceBefore) throw new RequestRejected('Bet exceeds balance')
 
       const stops = random.nextStops(STRIP_LENGTHS)
       const [left, middle, right] = stops
