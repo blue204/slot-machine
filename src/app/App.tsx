@@ -1,3 +1,4 @@
+import { AutoplayButton } from '../features/autoplay/AutoplayButton'
 import { Balance } from '../features/balance/Balance'
 import { TopUpButton } from '../features/balance/TopUpButton'
 import { BetControls } from '../features/bet/BetControls'
@@ -37,8 +38,9 @@ export function App() {
           <TopUpButton />
           <BetControls />
           <div className={styles.spin}>
-            <TurboSwitch />
+            <AutoplayButton />
             <SpinButton />
+            <TurboSwitch />
           </div>
         </div>
       </main>

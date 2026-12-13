@@ -1,5 +1,6 @@
 import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
+import { autoplaySlice } from '../features/autoplay/autoplaySlice'
 import { betSlice } from '../features/bet/betSlice'
 import { sessionSlice } from '../features/session/sessionSlice'
 import { saveSoundOn } from '../features/sound/soundPreference'
@@ -7,7 +8,7 @@ import { selectSoundOn, soundSlice } from '../features/sound/soundSlice'
 import { spinSlice } from '../features/spin/spinSlice'
 import { api } from './api'
 
-const rootReducer = combineSlices(api, betSlice, spinSlice, sessionSlice, soundSlice)
+const rootReducer = combineSlices(api, autoplaySlice, betSlice, spinSlice, sessionSlice, soundSlice)
 
 export const makeStore = () => {
   const store = configureStore({
