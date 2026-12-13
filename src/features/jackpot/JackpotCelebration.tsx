@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { formatJackpot } from '../../app/format'
+import { formatCredits } from '../../app/format'
 import { useReducedMotion } from '../../app/useReducedMotion'
 import type { SpinResult } from '../../contract/spin'
 import { useLandedSpin } from '../spin/useLandedSpin'
@@ -38,7 +38,7 @@ function Celebration({ win, onDismiss }: { win: number; onDismiss: () => void })
         <span id={titleId} className={styles.title}>
           Jackpot!
         </span>
-        <span className={styles.amount}>{formatJackpot(win)}</span>
+        <span className={styles.amount}>{formatCredits(win)}</span>
         <span className={styles.credits}>credits</span>
         <span className={styles.hint}>Tap to collect</span>
       </button>

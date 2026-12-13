@@ -56,7 +56,7 @@ test('a bet above the balance is rejected and nothing changes', () => {
   expect(game.getBalance().balance).toBe(4)
 })
 
-test('3 × Lucky 7 at max bet pays the progressive jackpot and resets it to its seed', () => {
+test('3 × Lucky 7 at max bet pays the jackpot rounded down to whole credits and resets it', () => {
   const game = gameLanding(['lucky-7', 'lucky-7', 'lucky-7'], { balance: 500, jackpot: 12_345.67 })
 
   const result = game.spin(100)
@@ -64,8 +64,8 @@ test('3 × Lucky 7 at max bet pays the progressive jackpot and resets it to its 
   expect(result).toMatchObject({
     combination: 'three-lucky-7',
     jackpotWon: true,
-    win: 12_346.67,
-    balance: 12_746.67,
+    win: 12_346,
+    balance: 12_746,
     jackpot: 10_000,
   })
   expect(game.getMachine().jackpot).toBe(10_000)

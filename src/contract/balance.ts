@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 export const BalanceSchema = z.object({
-  balance: z.number().nonnegative(),
+  balance: z.int().nonnegative(),
 })
 
 export type Balance = z.infer<typeof BalanceSchema>

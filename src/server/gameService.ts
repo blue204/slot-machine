@@ -3,7 +3,7 @@ import type { Machine, Stops } from '../contract/machine'
 import type { SpinResult } from '../contract/spin'
 import type { ResetResult } from '../contract/reset'
 import { type BalanceRepository, NEW_BALANCE } from './balanceRepository'
-import { JACKPOT_SEED, feedJackpot, toCents } from './jackpot'
+import { JACKPOT_SEED, feedJackpot } from './jackpot'
 import type { MachineStateRepository } from './machineStateRepository'
 import { matchPayline } from './payline'
 import { BET_LADDER, PAYTABLE } from './paytable'
@@ -74,8 +74,8 @@ export function createGameService({
       ])
       const fedJackpot = feedJackpot(machineState.load().jackpot, bet)
       const jackpotWon = combination?.id === JACKPOT_COMBINATION && bet === MAX_BET
-      const win = jackpotWon ? fedJackpot : (combination?.multiplier ?? 0) * bet
-      const balance = toCents(balanceBefore - bet + win)
+      const win = jackpotWon ? Math.floor(fedJackpot) : (combination?.multiplier ?? 0) * bet
+      const balance = balanceBefore - bet + win
       const jackpot = jackpotWon ? JACKPOT_SEED : fedJackpot
 
       balances.save(balance)
