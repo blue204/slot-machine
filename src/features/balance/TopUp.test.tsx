@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { apiPaths } from '../../contract/api'
 import { givenBalance, givenNextSpin, givenNextSpinIsSlow } from '../../test/given'
 import { renderApp } from '../../test/render'
 
@@ -40,4 +41,17 @@ test('the top-up is offered only once the losing spin has landed', async () => {
   await waitFor(() => expect(balance()).toHaveTextContent(/^0$/))
   expect(topUpButton()).not.toBeInTheDocument()
   await waitFor(() => expect(topUpButton()).toBeInTheDocument(), { timeout: 3000 })
+})
+
+test('the server refuses a top-up while the balance covers the smallest bet', async () => {
+  givenBalance(1)
+  const url = (path: string) => new URL(path, window.location.origin)
+
+  const response = await fetch(url(apiPaths.topUp), { method: 'POST' })
+
+  expect(response.status).toBe(422)
+  expect(await response.json()).toEqual({
+    error: 'Top up is only available below the smallest bet',
+  })
+  expect(await (await fetch(url(apiPaths.balance))).json()).toEqual({ balance: 1 })
 })

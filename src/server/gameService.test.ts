@@ -84,17 +84,3 @@ test('3 × Lucky 7 below max bet pays the ×100 win and keeps the jackpot growin
     jackpot: 12_346.17,
   })
 })
-
-test('a top-up below the smallest bet adds 1,000 credits', () => {
-  const game = gameLanding(['lemon', 'bell', 'plum'], { balance: 0 })
-
-  expect(game.topUp()).toEqual({ balance: 1000 })
-  expect(game.getBalance().balance).toBe(1000)
-})
-
-test('a top-up at or above the smallest bet is refused and nothing changes', () => {
-  const game = gameLanding(['lemon', 'bell', 'plum'], { balance: 1 })
-
-  expect(() => game.topUp()).toThrow('Top up is only available below the smallest bet')
-  expect(game.getBalance().balance).toBe(1)
-})
