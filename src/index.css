@@ -5,6 +5,8 @@
   --color-muted: #c9a98a;
   --color-gold: #f5c542;
   --color-red: #e11d38;
+  --color-panel: #24100f;
+  --gold-band: linear-gradient(180deg, #fde7a6, #f9d878);
   --font-display: 'Bungee', sans-serif;
   --font-body: 'Barlow Condensed', system-ui, sans-serif;
   color-scheme: dark;
@@ -21,7 +23,7 @@ body {
 
 main {
   display: grid;
-  grid-template-columns: minmax(0, 40rem);
+  grid-template-columns: minmax(0, 54rem);
   place-content: center;
   justify-items: center;
   gap: 1.5rem;

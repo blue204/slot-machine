@@ -1,6 +1,7 @@
 import { Balance } from '../features/balance/Balance'
 import { BetControls } from '../features/bet/BetControls'
 import { Machine } from '../features/machine/Machine'
+import { Paytable } from '../features/paytable/Paytable'
 import { SpinButton } from '../features/spin/SpinButton'
 import { TurboSwitch } from '../features/spin/TurboSwitch'
 import { SymbolSprite } from '../features/symbols/SymbolSprite'
@@ -12,7 +13,10 @@ export function App() {
       <SymbolSprite />
       <main>
         <h1>Lucky Reels</h1>
-        <Machine />
+        <div className={styles.cabinet}>
+          <Machine />
+          <Paytable />
+        </div>
         <div className={styles.controls}>
           <Balance />
           <BetControls />
