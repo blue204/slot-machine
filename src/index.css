@@ -1,10 +1,14 @@
 :root {
   --color-bg: #1a0b0b;
+  --color-cabinet: #8f1222;
   --color-ivory: #fff8e7;
   --color-muted: #c9a98a;
   --color-gold: #f5c542;
+  --font-display: 'Bungee', sans-serif;
+  --font-body: 'Barlow Condensed', system-ui, sans-serif;
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-weight: 500;
   background: var(--color-bg);
   color: var(--color-ivory);
 }
@@ -18,11 +22,16 @@ main {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
   min-height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
 }
 
 h1 {
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--color-gold);
+  letter-spacing: 0.04em;
 }
