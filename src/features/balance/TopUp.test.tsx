@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { givenBalance } from '../../test/given'
+import { givenBalance, givenNextSpin, givenNextSpinIsSlow } from '../../test/given'
 import { renderApp } from '../../test/render'
 
 const balance = () => screen.getByRole('status', { name: 'Balance' })
@@ -25,4 +25,19 @@ test('a player who can still cover the smallest bet is not offered a top-up', as
 
   await waitFor(() => expect(balance()).toHaveTextContent(/^1$/))
   expect(topUpButton()).not.toBeInTheDocument()
+})
+
+test('the top-up is offered only once the losing spin has landed', async () => {
+  givenBalance(5)
+  givenNextSpin(['lemon', 'bell', 'plum'])
+  givenNextSpinIsSlow(300)
+  renderApp()
+  const spinButton = screen.getByRole('button', { name: 'Spin' })
+  await waitFor(() => expect(spinButton).toBeEnabled())
+
+  await userEvent.click(spinButton)
+
+  await waitFor(() => expect(balance()).toHaveTextContent(/^0$/))
+  expect(topUpButton()).not.toBeInTheDocument()
+  await waitFor(() => expect(topUpButton()).toBeInTheDocument(), { timeout: 3000 })
 })
