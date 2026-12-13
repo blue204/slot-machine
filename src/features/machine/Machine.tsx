@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { useGetMachineQuery, useLastSpin } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { useReducedMotion } from '../../app/useReducedMotion'
 import type { Stops } from '../../contract/machine'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
 import { Reels } from '../reels/Reels'
+import { useSound } from '../sound/SoundProvider'
 import { type LandedSpin, selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
 import styles from './Machine.module.css'
 import { WinDisplay } from './WinDisplay'
@@ -35,6 +37,12 @@ export function Machine() {
   const landed = useAppSelector(selectLanded)
   const turbo = useAppSelector(selectTurbo)
   const reducedMotion = useReducedMotion()
+  const sound = useSound()
+
+  useEffect(() => {
+    if (landed) sound.stopTicking()
+  }, [landed, sound])
+
   if (!machine) return null
 
   const result = lastSpin.data
@@ -53,8 +61,14 @@ export function Machine() {
           won={won}
           turbo={turbo}
           reducedMotion={reducedMotion}
+          onStarted={() => sound.startTicking()}
+          onReelStopped={() => sound.play('reel-stop')}
           onLanded={() => {
-            if (result) dispatch(spinLanded(result, paylineAt(machine.reelStrips, result.stops)))
+            sound.stopTicking()
+            if (!result) return
+            if (result.jackpotWon) sound.play('jackpot')
+            else if (result.win > 0) sound.play('win')
+            dispatch(spinLanded(result, paylineAt(machine.reelStrips, result.stops)))
           }}
         />
         <span className={`${styles.arrow} ${styles.arrowRight}`} aria-hidden />

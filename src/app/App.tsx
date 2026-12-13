@@ -7,6 +7,7 @@ import { Machine } from '../features/machine/Machine'
 import { Paytable } from '../features/paytable/Paytable'
 import { SessionPanel } from '../features/session/SessionPanel'
 import { TimePlayed } from '../features/session/TimePlayed'
+import { SoundSwitch } from '../features/sound/SoundSwitch'
 import { SpinButton } from '../features/spin/SpinButton'
 import { SpinFailedToast } from '../features/spin/SpinFailedToast'
 import { TurboSwitch } from '../features/spin/TurboSwitch'
@@ -21,6 +22,7 @@ export function App() {
         <h1>Lucky Reels</h1>
         <Jackpot />
         <TimePlayed />
+        <SoundSwitch />
       </header>
       <main>
         <div className={styles.cabinet}>

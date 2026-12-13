@@ -17,6 +17,8 @@ type Props = {
   won: boolean
   turbo: boolean
   reducedMotion: boolean
+  onStarted: () => void
+  onReelStopped: () => void
   onLanded: () => void
 }
 
@@ -44,6 +46,8 @@ export function Reels({
   won,
   turbo,
   reducedMotion,
+  onStarted,
+  onReelStopped,
   onLanded,
 }: Props) {
   const stripElements = useRef<(HTMLDivElement | null)[]>([])
@@ -72,6 +76,7 @@ export function Reels({
 
   const land = useEffectEvent((stops: Stops) => {
     if (reducedMotion) {
+      strips.forEach(() => onReelStopped())
       onLanded()
       return []
     }
@@ -100,16 +105,24 @@ export function Reels({
             { duration: timing.landingMs, fill: 'forwards' },
           )
           animations.current[reel] = landing
-          if (reel === strips.length - 1) landing.onfinish = () => onLanded()
+          landing.onfinish = () => {
+            onReelStopped()
+            if (reel === strips.length - 1) onLanded()
+          }
         },
         wait + reel * timing.staggerMs,
       ),
     )
   })
 
+  const start = useEffectEvent(() => {
+    onStarted()
+    if (!reducedMotion) startLooping()
+  })
+
   useEffect(() => {
-    if (spinning && !reducedMotion) startLooping()
-  }, [spinning, reducedMotion])
+    if (spinning) start()
+  }, [spinning])
 
   useEffect(() => {
     const timers = spinning && target ? land(target) : []
