@@ -2,7 +2,7 @@ import type { Balance } from '../contract/balance'
 import type { Machine, Stops } from '../contract/machine'
 import type { SpinResult } from '../contract/spin'
 import type { BalanceRepository } from './balanceRepository'
-import { feedJackpot } from './jackpot'
+import { JACKPOT_SEED, feedJackpot, toCents } from './jackpot'
 import type { MachineStateRepository } from './machineStateRepository'
 import { matchPayline } from './payline'
 import { BET_LADDER, PAYTABLE } from './paytable'
@@ -16,6 +16,10 @@ export class TopUpRejected extends Error {}
 export const TOP_UP = 1000
 
 export type GameService = ReturnType<typeof createGameService>
+
+const MAX_BET = BET_LADDER.at(-1)
+
+const JACKPOT_COMBINATION = 'three-lucky-7'
 
 const STRIP_LENGTHS: Stops = [REEL_STRIPS[0].length, REEL_STRIPS[1].length, REEL_STRIPS[2].length]
 
@@ -61,14 +65,16 @@ export function createGameService({
         REEL_STRIPS[1][middle]!,
         REEL_STRIPS[2][right]!,
       ])
-      const win = (combination?.multiplier ?? 0) * bet
-      const balance = balanceBefore - bet + win
-      const jackpot = feedJackpot(machineState.load().jackpot, bet)
+      const fedJackpot = feedJackpot(machineState.load().jackpot, bet)
+      const jackpotWon = combination?.id === JACKPOT_COMBINATION && bet === MAX_BET
+      const win = jackpotWon ? fedJackpot : (combination?.multiplier ?? 0) * bet
+      const balance = toCents(balanceBefore - bet + win)
+      const jackpot = jackpotWon ? JACKPOT_SEED : fedJackpot
 
       balances.save(balance)
       machineState.save({ restingStops: stops, jackpot })
 
-      return { stops, combination: combination?.id ?? null, win, balance, jackpot }
+      return { stops, combination: combination?.id ?? null, win, balance, jackpot, jackpotWon }
     },
   }
 }

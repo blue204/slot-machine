@@ -3,10 +3,8 @@ import { useGetMachineQuery, useLastSpin } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { useReducedMotion } from '../../app/useReducedMotion'
 import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
-import { selectBet } from '../bet/betSlice'
 import { Reels } from '../reels/Reels'
 import { useSound } from '../sound/SoundProvider'
-import { landingEffect } from '../sound/landingEffect'
 import { selectLanded, selectTurbo, spinLanded } from '../spin/spinSlice'
 import styles from './Machine.module.css'
 import { WinDisplay } from './WinDisplay'
@@ -31,7 +29,6 @@ export function Machine() {
   const [, lastSpin] = useLastSpin()
   const landed = useAppSelector(selectLanded)
   const turbo = useAppSelector(selectTurbo)
-  const bet = useAppSelector(selectBet)
   const reducedMotion = useReducedMotion()
   const sound = useSound()
 
@@ -62,8 +59,8 @@ export function Machine() {
           onLanded={() => {
             sound.stopTicking()
             if (!result) return
-            const effect = landingEffect(machine, result, bet)
-            if (effect) sound.play(effect)
+            if (result.jackpotWon) sound.play('jackpot')
+            else if (result.win > 0) sound.play('win')
             dispatch(spinLanded(result))
           }}
         />
