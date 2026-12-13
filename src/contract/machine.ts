@@ -21,7 +21,12 @@ export const MachineSchema = z.object({
   paytable: z.array(CombinationSchema),
   betLadder: z.array(z.int().positive()),
   restingStops: StopsSchema,
+  jackpot: z.number().nonnegative(),
 })
+
+export const MachineStateSchema = MachineSchema.pick({ restingStops: true, jackpot: true })
+
+export type MachineState = z.infer<typeof MachineStateSchema>
 
 export type Machine = z.infer<typeof MachineSchema>
 

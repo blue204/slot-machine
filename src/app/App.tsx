@@ -1,6 +1,6 @@
 import { Machine } from '../features/machine/Machine'
 import { SymbolSprite } from '../features/symbols/SymbolSprite'
-import { Balance } from '../features/wallet/Balance'
+import { Balance } from '../features/balance/Balance'
 
 export function App() {
   return (
