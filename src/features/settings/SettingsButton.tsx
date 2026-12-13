@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import { useResetMutation } from '../../app/api'
 import { useAppDispatch, useAppSelector } from '../../app/store'
 import { selectAutoplaying } from '../autoplay/autoplaySlice'
-import { Dialog } from '../dialog/Dialog'
-import buttonStyles from '../dialog/TopBarButton.module.css'
+import { DialogButton } from '../dialog/DialogButton'
 import { selectLanded } from '../spin/spinSlice'
 import styles from './Settings.module.css'
 import { AUTOPLAY_LENGTHS } from './preferences'
@@ -17,22 +15,10 @@ import {
 } from './settingsSlice'
 
 export function SettingsButton() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <>
-      <button type="button" className={buttonStyles.button} onClick={() => setOpen(true)}>
-        <span className={buttonStyles.icon} aria-hidden>
-          ⚙
-        </span>
-        Settings
-      </button>
-      {open && (
-        <Dialog title="Settings" onClose={() => setOpen(false)}>
-          <Settings />
-        </Dialog>
-      )}
-    </>
+    <DialogButton icon="⚙" label="Settings" title="Settings">
+      <Settings />
+    </DialogButton>
   )
 }
 

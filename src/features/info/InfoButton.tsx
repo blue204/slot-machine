@@ -1,27 +1,13 @@
-import { useState } from 'react'
 import { useGetMachineQuery } from '../../app/api'
-import { Dialog } from '../dialog/Dialog'
-import buttonStyles from '../dialog/TopBarButton.module.css'
+import { DialogButton } from '../dialog/DialogButton'
 import { combinationName } from '../symbols/combinationName'
 import styles from './Info.module.css'
 
 export function InfoButton() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <>
-      <button type="button" className={buttonStyles.button} onClick={() => setOpen(true)}>
-        <span className={buttonStyles.icon} aria-hidden>
-          ⓘ
-        </span>
-        Info
-      </button>
-      {open && (
-        <Dialog title="How to play" onClose={() => setOpen(false)}>
-          <Info />
-        </Dialog>
-      )}
-    </>
+    <DialogButton icon="ⓘ" label="Info" title="How to play">
+      <Info />
+    </DialogButton>
   )
 }
 
