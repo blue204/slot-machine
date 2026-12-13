@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { scriptedRandom, server } from './mockServer'
+import { scriptedNetwork, scriptedRandom, server } from './mockServer'
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
@@ -9,6 +9,7 @@ afterEach(() => {
   server.resetHandlers()
   localStorage.clear()
   scriptedRandom.reset()
+  scriptedNetwork.reset()
 })
 afterAll(() => server.close())
 
