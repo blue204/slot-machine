@@ -16,6 +16,10 @@ _Avoid_: Reel set, symbol list
 One position on a reel strip where the reel can come to rest.
 _Avoid_: Index, slot, cell
 
+**Resting stops**:
+The stop each reel shows between spins, which is where the last spin landed; a new player starts at the first stop of each reel strip.
+_Avoid_: Initial position, idle state, current stops
+
 **Payline**:
 The middle row across the three reels, the only line that is evaluated for wins.
 _Avoid_: Win line, middle line (in code), row

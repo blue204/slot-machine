@@ -10,10 +10,17 @@ export const CombinationSchema = z.object({
 
 export type Combination = z.infer<typeof CombinationSchema>
 
+const StopSchema = z.int().nonnegative()
+
+export const StopsSchema = z.tuple([StopSchema, StopSchema, StopSchema])
+
+export type Stops = z.infer<typeof StopsSchema>
+
 export const MachineSchema = z.object({
   reelStrips: z.tuple([z.array(SymbolIdSchema), z.array(SymbolIdSchema), z.array(SymbolIdSchema)]),
   paytable: z.array(CombinationSchema),
   betLadder: z.array(z.int().positive()),
+  restingStops: StopsSchema,
 })
 
 export type Machine = z.infer<typeof MachineSchema>

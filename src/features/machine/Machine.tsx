@@ -3,7 +3,6 @@ import { SYMBOL_NAMES, type SymbolId } from '../../contract/symbols'
 import { SlotSymbol } from '../symbols/SlotSymbol'
 import styles from './Machine.module.css'
 
-const REST_STOPS = [0, 0, 0] as const
 const REEL_NAMES = ['left', 'middle', 'right'] as const
 const ROWS = ['top', 'payline', 'bottom'] as const
 const LIGHTS = 18
@@ -27,7 +26,9 @@ export function Machine() {
   const { data: machine } = useGetMachineQuery(undefined)
   if (!machine) return null
 
-  const reels = machine.reelStrips.map((strip, reel) => visibleSymbols(strip, REST_STOPS[reel]!))
+  const reels = machine.reelStrips.map((strip, reel) =>
+    visibleSymbols(strip, machine.restingStops[reel]!),
+  )
 
   return (
     <section className={styles.machine} aria-label="Slot machine">
