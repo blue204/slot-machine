@@ -1,0 +1,69 @@
+.overlay {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: radial-gradient(circle at center, rgb(143 18 34 / 0.95), rgb(26 11 11 / 0.97) 70%);
+  animation: appear 400ms ease-out;
+}
+
+.overlay::backdrop {
+  background: transparent;
+}
+
+.dismiss {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  border: none;
+  background: none;
+  color: var(--color-ivory);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 7rem);
+  color: var(--color-gold);
+  text-shadow: 0 0 2rem rgb(245 197 66 / 0.6);
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 4.5rem);
+}
+
+.credits {
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hint {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+.still {
+  animation: none;
+}

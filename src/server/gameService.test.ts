@@ -55,3 +55,32 @@ test('a bet above the balance is rejected and nothing changes', () => {
   expect(() => game.spin(5)).toThrow('Bet exceeds balance')
   expect(game.getBalance().balance).toBe(4)
 })
+
+test('3 × Lucky 7 at max bet pays the jackpot rounded down to whole credits and resets it', () => {
+  const game = gameLanding(['lucky-7', 'lucky-7', 'lucky-7'], { balance: 500, jackpot: 12_345.67 })
+
+  const result = game.spin(100)
+
+  expect(result).toMatchObject({
+    combination: 'three-lucky-7',
+    jackpotWon: true,
+    win: 12_346,
+    balance: 12_746,
+    jackpot: 10_000,
+  })
+  expect(game.getMachine().jackpot).toBe(10_000)
+})
+
+test('3 × Lucky 7 below max bet pays the ×100 win and keeps the jackpot growing', () => {
+  const game = gameLanding(['lucky-7', 'lucky-7', 'lucky-7'], { balance: 500, jackpot: 12_345.67 })
+
+  const result = game.spin(50)
+
+  expect(result).toMatchObject({
+    combination: 'three-lucky-7',
+    jackpotWon: false,
+    win: 5000,
+    balance: 5450,
+    jackpot: 12_346.17,
+  })
+})

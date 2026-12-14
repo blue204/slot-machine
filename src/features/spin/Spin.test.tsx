@@ -3,7 +3,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http } from 'msw'
 import { apiPaths } from '../../contract/api'
-import { givenBalance, givenNextSpin } from '../../test/given'
+import { givenBalance, givenLastSpin, givenNextSpin, givenNextSpinFails } from '../../test/given'
 import { server } from '../../test/mockServer'
 import { renderApp } from '../../test/render'
 
@@ -89,4 +89,38 @@ test('after a reload the reels show the last result with no win on display', asy
   await waitFor(() => expect(payline()).toHaveTextContent('Bell, Bell, Bell'))
   expect(win()).toBeEmptyDOMElement()
   expect(balance()).toHaveTextContent('395')
+})
+
+test('a failed spin gives the bet back, leaves the reels where they were and explains', async () => {
+  givenBalance(1000)
+  givenLastSpin(['bell', 'bell', 'bell'])
+  givenNextSpinFails()
+  renderApp()
+
+  await readyToSpin()
+  await userEvent.click(spinButton())
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'The spin failed. Your bet was returned.',
+  )
+  expect(balance()).toHaveTextContent('1,000')
+  expect(payline()).toHaveTextContent('Bell, Bell, Bell')
+  expect(win()).toBeEmptyDOMElement()
+  expect(spinButton()).toBeEnabled()
+})
+
+test('a spin the mock server fails leaves the resting stops and balance unchanged', async () => {
+  givenBalance(1000)
+  givenLastSpin(['bell', 'bell', 'bell'])
+  givenNextSpinFails()
+  const { unmount } = renderApp()
+  await readyToSpin()
+  await userEvent.click(spinButton())
+  await screen.findByRole('alert')
+  unmount()
+
+  renderApp()
+
+  await waitFor(() => expect(balance()).toHaveTextContent('1,000'))
+  expect(payline()).toHaveTextContent('Bell, Bell, Bell')
 })

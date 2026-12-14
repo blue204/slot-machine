@@ -1,0 +1,28 @@
+.timePlayed {
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.time {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ivory);
+}
+
+@media (width < 768px) {
+  .label {
+    font-size: 0.6rem;
+  }
+
+  .time {
+    font-size: 0.9rem;
+  }
+}

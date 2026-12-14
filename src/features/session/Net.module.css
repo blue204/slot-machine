@@ -1,0 +1,8 @@
+.net {
+  font-variant-numeric: tabular-nums;
+}
+
+.negative {
+  composes: net;
+  color: var(--color-red);
+}

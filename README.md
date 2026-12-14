@@ -13,3 +13,7 @@ A three-reel casino slot machine built as a front-end showcase. Outcomes are dec
 | `pnpm format`    | Format with oxfmt                              |
 | `pnpm typecheck` | Type-check with TypeScript                     |
 | `pnpm build`     | Type-check and build for GitHub Pages          |
+
+## Simulating failures
+
+The mock server answers every request after a random 150–400 ms delay. In `pnpm dev`, add `?fail=0.3` to the URL to make it fail about 30% of requests, to see how the machine handles a failed spin.

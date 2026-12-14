@@ -13,6 +13,7 @@ export const SpinResultSchema = z.object({
   win: z.int().nonnegative(),
   balance: z.int().nonnegative(),
   jackpot: z.number().nonnegative(),
+  jackpotWon: z.boolean(),
 })
 
 export type SpinResult = z.infer<typeof SpinResultSchema>

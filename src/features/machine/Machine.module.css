@@ -65,3 +65,42 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+[data-lights='chasing'] .light {
+  animation: chase 900ms linear infinite;
+}
+
+[data-lights='chasing'] .light:nth-child(3n + 2) {
+  animation-delay: -300ms;
+}
+
+[data-lights='chasing'] .light:nth-child(3n) {
+  animation-delay: -600ms;
+}
+
+@keyframes chase {
+  0%,
+  33% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+
+  34%,
+  100% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+@media (width < 768px) {
+  .machine {
+    width: min(100%, max(16rem, calc(100dvh - 21rem)));
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 1.25rem;
+  }
+
+  .window {
+    padding-inline: 1.1rem;
+  }
+}

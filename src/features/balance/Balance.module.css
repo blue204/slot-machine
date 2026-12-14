@@ -15,3 +15,9 @@
   font-size: 2rem;
   color: var(--color-ivory);
 }
+
+@media (width < 768px) {
+  .amount {
+    font-size: 1.5rem;
+  }
+}

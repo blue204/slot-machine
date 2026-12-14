@@ -1,17 +1,24 @@
 import type { Balance } from '../contract/balance'
 import type { Machine, Stops } from '../contract/machine'
 import type { SpinResult } from '../contract/spin'
-import type { BalanceRepository } from './balanceRepository'
-import { feedJackpot } from './jackpot'
+import type { ResetResult } from '../contract/reset'
+import { type BalanceRepository, NEW_BALANCE } from './balanceRepository'
+import { JACKPOT_SEED, feedJackpot } from './jackpot'
 import type { MachineStateRepository } from './machineStateRepository'
 import { matchPayline } from './payline'
 import { BET_LADDER, PAYTABLE } from './paytable'
 import type { RandomSource } from './random'
 import { REEL_STRIPS } from './reelStrips'
 
-export class SpinRejected extends Error {}
+export class RequestRejected extends Error {}
+
+export const TOP_UP = 1000
 
 export type GameService = ReturnType<typeof createGameService>
+
+const MAX_BET = BET_LADDER.at(-1)
+
+const JACKPOT_COMBINATION = 'three-lucky-7'
 
 const STRIP_LENGTHS: Stops = [REEL_STRIPS[0].length, REEL_STRIPS[1].length, REEL_STRIPS[2].length]
 
@@ -34,12 +41,27 @@ export function createGameService({
 
     getBalance: (): Balance => ({ balance: balances.load() }),
 
+    topUp(): Balance {
+      const balance = balances.load()
+      if (balance >= Math.min(...BET_LADDER)) {
+        throw new RequestRejected('Top up is only available below the smallest bet')
+      }
+      balances.save(balance + TOP_UP)
+      return { balance: balance + TOP_UP }
+    },
+
+    reset(): ResetResult {
+      balances.save(NEW_BALANCE)
+      machineState.save({ ...machineState.load(), jackpot: JACKPOT_SEED })
+      return { balance: NEW_BALANCE, jackpot: JACKPOT_SEED }
+    },
+
     spin(bet: number): SpinResult {
       if (!BET_LADDER.includes(bet)) {
-        throw new SpinRejected(`Bet must be one of ${BET_LADDER.join(', ')}`)
+        throw new RequestRejected(`Bet must be one of ${BET_LADDER.join(', ')}`)
       }
       const balanceBefore = balances.load()
-      if (bet > balanceBefore) throw new SpinRejected('Bet exceeds balance')
+      if (bet > balanceBefore) throw new RequestRejected('Bet exceeds balance')
 
       const stops = random.nextStops(STRIP_LENGTHS)
       const [left, middle, right] = stops
@@ -48,14 +70,16 @@ export function createGameService({
         REEL_STRIPS[1][middle]!,
         REEL_STRIPS[2][right]!,
       ])
-      const win = (combination?.multiplier ?? 0) * bet
+      const fedJackpot = feedJackpot(machineState.load().jackpot, bet)
+      const jackpotWon = combination?.id === JACKPOT_COMBINATION && bet === MAX_BET
+      const win = jackpotWon ? Math.floor(fedJackpot) : (combination?.multiplier ?? 0) * bet
       const balance = balanceBefore - bet + win
-      const jackpot = feedJackpot(machineState.load().jackpot, bet)
+      const jackpot = jackpotWon ? JACKPOT_SEED : fedJackpot
 
       balances.save(balance)
       machineState.save({ restingStops: stops, jackpot })
 
-      return { stops, combination: combination?.id ?? null, win, balance, jackpot }
+      return { stops, combination: combination?.id ?? null, win, balance, jackpot, jackpotWon }
     },
   }
 }
