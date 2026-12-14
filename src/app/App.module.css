@@ -29,23 +29,37 @@
 
 .cabinet {
   display: grid;
-  grid-template-columns: minmax(0, 31rem) minmax(16rem, 20rem);
+  grid-template-areas: 'paytable machine session';
+  grid-template-columns: 18rem 31rem 18rem;
   align-items: start;
   justify-content: center;
   gap: 1.5rem;
   width: 100%;
 }
 
-.side {
-  display: grid;
-  gap: 1.5rem;
-  width: 100%;
+.paytable {
+  grid-area: paytable;
 }
 
-@media (width < 56rem) {
+.machine {
+  grid-area: machine;
+}
+
+.session {
+  grid-area: session;
+}
+
+@media (width < 72rem) {
   .cabinet {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+    grid-template-areas:
+      'machine machine'
+      'paytable session';
+    grid-template-columns: repeat(2, minmax(0, 20rem));
+  }
+
+  .machine {
+    justify-self: center;
+    width: min(100%, 31rem);
   }
 }
 

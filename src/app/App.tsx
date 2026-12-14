@@ -45,9 +45,13 @@ export function App() {
           <Machine />
         ) : (
           <div className={styles.cabinet}>
-            <Machine />
-            <div className={styles.side}>
+            <div className={styles.paytable}>
               <Paytable />
+            </div>
+            <div className={styles.machine}>
+              <Machine />
+            </div>
+            <div className={styles.session}>
               <SessionPanel />
             </div>
           </div>
