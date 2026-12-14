@@ -16,3 +16,13 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-ivory);
 }
+
+@media (width < 768px) {
+  .label {
+    font-size: 0.6rem;
+  }
+
+  .time {
+    font-size: 0.9rem;
+  }
+}

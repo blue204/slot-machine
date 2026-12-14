@@ -49,3 +49,9 @@
   outline: 2px solid var(--color-gold);
   outline-offset: -4px;
 }
+
+@media (width < 768px) {
+  .tab {
+    min-height: 2.75rem;
+  }
+}

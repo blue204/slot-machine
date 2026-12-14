@@ -91,3 +91,16 @@
     box-shadow: none;
   }
 }
+
+@media (width < 768px) {
+  .machine {
+    width: min(100%, max(16rem, calc(100dvh - 21rem)));
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 1.25rem;
+  }
+
+  .window {
+    padding-inline: 1.1rem;
+  }
+}

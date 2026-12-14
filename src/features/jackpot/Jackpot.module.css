@@ -16,3 +16,13 @@
   font-size: 1.5rem;
   color: var(--color-gold);
 }
+
+@media (width < 768px) {
+  .label {
+    font-size: 0.6rem;
+  }
+
+  .amount {
+    font-size: 1.05rem;
+  }
+}

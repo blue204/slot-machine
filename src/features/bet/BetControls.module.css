@@ -66,3 +66,18 @@
   cursor: not-allowed;
   opacity: 0.35;
 }
+
+@media (width < 768px) {
+  .amount {
+    font-size: 1.3rem;
+  }
+
+  .step,
+  .max {
+    height: 2.2rem;
+  }
+
+  .step {
+    width: 2.2rem;
+  }
+}

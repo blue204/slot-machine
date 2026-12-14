@@ -35,3 +35,10 @@
   cursor: not-allowed;
   filter: saturate(0.4) brightness(0.75);
 }
+
+@media (width < 768px) {
+  .spin {
+    width: 5rem;
+    font-size: 1.2rem;
+  }
+}

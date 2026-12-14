@@ -38,3 +38,10 @@
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
 }
+
+@media (width < 768px) {
+  .turbo {
+    width: 3.6rem;
+    font-size: 0.6rem;
+  }
+}

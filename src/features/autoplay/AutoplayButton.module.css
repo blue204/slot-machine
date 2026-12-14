@@ -39,3 +39,10 @@
   font-size: 1.1rem;
   font-variant-numeric: tabular-nums;
 }
+
+@media (width < 768px) {
+  .autoplay {
+    width: 3.6rem;
+    font-size: 0.6rem;
+  }
+}
